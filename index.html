@@ -2,19 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google Tag Manager: consent defaults, before loading the container -->
+<!-- HYF analytics preferences: optional analytics, no advertising -->
+<style>
+#hyf-analytics-panel{position:fixed;z-index:1000;bottom:16px;left:16px;max-width:390px;width:calc(100% - 32px);padding:16px 18px;background:#fff;border:1px solid #dedede;border-radius:7px;box-shadow:0 4px 24px #0002;font:14px/1.45 system-ui,sans-serif;color:#222}
+#hyf-analytics-panel[hidden]{display:none!important}#hyf-analytics-panel p{margin:8px 0 12px}#hyf-analytics-panel a{color:#9e1d26;text-decoration:underline}
+#hyf-analytics-panel .hyf-choice{display:flex;gap:8px;flex-wrap:wrap}#hyf-analytics-panel button,#hyf-analytics-settings{background:white;border:1px solid #777;border-radius:4px;color:#252525;cursor:pointer;font:600 13px/1.3 system-ui,sans-serif;padding:8px 12px}
+#hyf-analytics-panel button:focus-visible,#hyf-analytics-settings:focus-visible{outline:3px solid #b71d24;outline-offset:2px}
+#hyf-analytics-settings{position:fixed;bottom:10px;left:10px;z-index:999;box-shadow:0 1px 6px #0002}#hyf-analytics-settings[hidden]{display:none!important}
+</style>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+(function(){
+  const key='hyf-analytics-v1',p=window,d=document;
+  const noAds={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  let preference;try{preference=localStorage.getItem(key)}catch(e){}
+  let loaded=false, panel, settings;
+  p.dataLayer=p.dataLayer||[];
+  p.gtag=function(){p.dataLayer.push(arguments)};
+  p.gtag('consent','default',Object.assign({analytics_storage:'denied'},noAds));
+
+  // Keep free-text searches out of the analytics-visible URL; preserve existing deep-link behavior.
+  const privateRoutes=/^(search|downloads|musicfiles|collaboratormusic|collaboratorfiles)$/;
+  function cleanQueryRoute(){
+    const raw=location.hash.slice(1), slash=raw.indexOf('/');
+    if(slash<0)return;
+    const route=raw.slice(0,slash);
+    if(!privateRoutes.test(route))return;
+    try{history.replaceState(Object.assign({},history.state,{hyfRoute:route,hyfQuery:raw.slice(slash+1)}),'','#'+route)}catch(e){}
+  }
+  p.hyfSearchSub=function(route,sub){const st=history.state;return sub||(st&&st.hyfRoute===route?st.hyfQuery||'':'')};
+  p.hyfQueryRoute=function(route,q,replace){
+    const st={hyfRoute:route,hyfQuery:encodeURIComponent(q||'')};
+    history[replace?'replaceState':'pushState'](st,'','#'+route);
+  };
+  cleanQueryRoute();
+  p.addEventListener('hashchange',cleanQueryRoute);
+
+  function loadAnalytics(){
+    if(loaded)return;
+    loaded=true;
+    p.gtag('consent','update',Object.assign({analytics_storage:'granted'},noAds));
+    p.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    const j=d.createElement('script');
+    j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PLH6DP5V';
+    d.head.appendChild(j);
+  }
+  function remember(value){preference=value;try{localStorage.setItem(key,value)}catch(e){}}
+  function clearAnalyticsCookies(){
+    d.cookie.split(';').forEach(function(c){
+      const n=c.split('=')[0].trim();
+      if(/^_ga(?:_|$)/.test(n)){
+        d.cookie=n+'=; Max-Age=0; path=/; SameSite=Lax';
+        d.cookie=n+'=; Max-Age=0; path=/; domain='+location.hostname+'; SameSite=Lax';
+      }
+    });
+  }
+  function closePanel(){panel.hidden=true;settings.hidden=false}
+  function choose(value){
+    remember(value);closePanel();
+    if(value==='allow'){loadAnalytics();settings.focus()}
+    else{
+      p.gtag('consent','update',Object.assign({analytics_storage:'denied'},noAds));
+      clearAnalyticsCookies();
+      if(loaded){location.reload();return}
+      settings.focus();
+    }
+  }
+  function mount(){
+    panel=d.createElement('section');panel.id='hyf-analytics-panel';panel.setAttribute('aria-label','Analytics preferences');panel.hidden=preference==='allow'||preference==='decline';
+    panel.innerHTML='<strong>Help us understand how HYF is explored</strong><p>Optional Google Analytics measures visits and interactions with the archive. We keep free-text searches out of analytics URLs. No advertising pixels or session recordings are enabled. You can change your choice anytime. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google data information</a>.</p><div class="hyf-choice"><button type="button" data-hyf-consent="allow">Allow analytics</button><button type="button" data-hyf-consent="decline">Decline</button></div>';
+    settings=d.createElement('button');settings.type='button';settings.id='hyf-analytics-settings';settings.textContent='Analytics preferences';settings.hidden=!panel.hidden;
+    settings.addEventListener('click',()=>{panel.hidden=false;settings.hidden=true;panel.querySelector('button').focus()});
+    panel.querySelectorAll('[data-hyf-consent]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.hyfConsent)));
+    d.body.append(panel,settings);
+    if(preference==='allow')loadAnalytics();
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+  p.addEventListener('storage',e=>{if(e.key===key && e.newValue!==preference){if(e.newValue==='decline'&&loaded){p.gtag('consent','update',Object.assign({analytics_storage:'denied'},noAds));clearAnalyticsCookies()}location.reload()}});
+})();
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PLH6DP5V');</script>
-<!-- End Google Tag Manager -->
+<!-- End HYF analytics preferences -->
 
 <meta id="seo-description" name="description" content="Explore the original HYF.com community: HELLAYELLAFELLAS DJ mixes, Asian breakbeat downloads, party flyers, Texas nightlife history and alumni.">
 <meta property="og:site_name" content="HELLAYELLAFELLAS">
@@ -2118,7 +2184,7 @@ const menu=document.getElementById("menu-button");
 const sidebar=document.getElementById("site-nav");
 function closeMenu(){sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
 menu.addEventListener("click",()=>{const next=!sidebar.classList.contains("open");sidebar.classList.toggle("open",next);menu.setAttribute("aria-expanded",String(next));});
-function navigateSearch(){const q=search.value.trim();if(q)location.hash="search/"+encodeURIComponent(q);}
+function navigateSearch(){const q=search.value.trim();if(q){window.hyfQueryRoute("search",q,location.hash==="#search");render();}}
 document.getElementById("search-button").addEventListener("click",navigateSearch);
 search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();navigateSearch();}});
 function searchPage(q){
@@ -2148,8 +2214,7 @@ function setMusicMode(mode){
  try{
   if(/^#(?:downloads|musicfiles|collaboratormusic|collaboratorfiles)(?:\/|$)/.test(location.hash)){
    const route=mode==="files"?"musicfiles":mode==="scene"?"collaboratormusic":mode==="scenefiles"?"collaboratorfiles":"downloads",q=query?.value.trim();
-   const hash="#"+route+(q?"/"+encodeURIComponent(q):"");
-   if(location.hash!==hash)history.replaceState(history.state,"",hash);
+   window.hyfQueryRoute(route,q||"",true);
   }
  }catch{}
  scrollMusicResults();
@@ -2197,7 +2262,7 @@ view.addEventListener("submit",e=>{
 });
 function render(){
   const [path,...rest]=(location.hash.slice(1)||document.documentElement?.dataset?.initialRoute||"home").split("/");
-  let current=pages[path]?path:"home";let sub=rest.join("/");
+  let current=pages[path]?path:"home";let sub=window.hyfSearchSub(path,rest.join("/"));
   if(path==="search"){current="search";let q;try{q=decodeURIComponent(sub)}catch{q=sub}search.value=q;view.innerHTML=searchPage(q);}
   else {view.innerHTML=pages[current].html();search.value="";
     if(current==="musicfiles"||current==="collaboratormusic"||current==="collaboratorfiles"){const group=view.querySelector("[data-index-group]");if(group)group.value=current==="musicfiles"?"files":current==="collaboratorfiles"?"scenefiles":"scene";filterIndex();}if((current==="downloads"||current==="musicfiles"||current==="collaboratormusic"||current==="collaboratorfiles")&&sub){try{view.querySelector("[data-index-search]").value=decodeURIComponent(sub);filterIndex();}catch{}}
@@ -2218,6 +2283,7 @@ function render(){
   if(current==="musicfiles")requestAnimationFrame(scrollMusicResults);
 }
 window.addEventListener("hashchange",()=>{if(location.hash!=="#main")render();});
+window.addEventListener("popstate",()=>{if(location.hash==="#search")render();});
 render();
 
 </script>
