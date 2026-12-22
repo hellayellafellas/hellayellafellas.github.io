@@ -57,11 +57,16 @@
   }
   function mount(){
     panel=d.createElement('section');panel.id='hyf-analytics-panel';panel.setAttribute('aria-label','Analytics preferences');panel.hidden=preference==='allow'||preference==='decline';
-    panel.innerHTML='<strong>Help us understand how HYF is explored</strong><p>Optional Google Analytics measures visits and interactions with the archive. We keep free-text searches out of analytics URLs. No advertising pixels or session recordings are enabled. You can change your choice anytime. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google data information</a>.</p><div class="hyf-choice"><button type="button" data-hyf-consent="allow">Allow analytics</button><button type="button" data-hyf-consent="decline">Decline</button></div>';
+    panel.innerHTML='<p>We use optional analytics cookies to understand how visitors explore HYF. <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a></p><div class="hyf-choice"><button type="button" data-hyf-consent="allow">Accept</button><button type="button" data-hyf-consent="decline">Decline</button></div>';
     settings=d.createElement('button');settings.type='button';settings.id='hyf-analytics-settings';settings.textContent='Analytics preferences';settings.hidden=!panel.hidden;
     settings.addEventListener('click',()=>{panel.hidden=false;settings.hidden=true;panel.querySelector('button').focus()});
     panel.querySelectorAll('[data-hyf-consent]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.hyfConsent)));
     d.body.append(panel,settings);
+    const footer=d.querySelector('footer');
+    if(footer&&!footer.querySelector('a[href="/privacy/"]')) {
+      const a=d.createElement('a');a.href='/privacy/';a.textContent='Privacy policy';
+      (footer.lastElementChild||footer).appendChild(a);
+    }
     if(preference==='allow')loadAnalytics();
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

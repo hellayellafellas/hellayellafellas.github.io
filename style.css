@@ -259,3 +259,11 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 #hyf-analytics-panel .hyf-choice{display:flex;gap:8px;flex-wrap:wrap}#hyf-analytics-panel button,#hyf-analytics-settings{background:white;border:1px solid #777;border-radius:4px;color:#252525;cursor:pointer;font:600 13px/1.3 system-ui,sans-serif;padding:8px 12px}
 #hyf-analytics-panel button:focus-visible,#hyf-analytics-settings:focus-visible{outline:3px solid #b71d24;outline-offset:2px}
 #hyf-analytics-settings{position:fixed;bottom:10px;left:10px;z-index:999;box-shadow:0 1px 6px #0002}#hyf-analytics-settings[hidden]{display:none!important}
+
+/* A compact, conventional cookie notice. Both options remain equally accessible. */
+#hyf-analytics-panel{max-width:640px;bottom:12px;left:12px;width:calc(100% - 24px);display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 12px;font-size:13px;line-height:1.35}
+#hyf-analytics-panel p{margin:0;flex:1 1 300px}
+#hyf-analytics-panel .hyf-choice{flex:0 0 auto;gap:6px}
+#hyf-analytics-panel button{padding:7px 12px;min-height:36px}
+#hyf-analytics-panel[hidden]{display:none!important}
+@media(max-width:470px){#hyf-analytics-panel{gap:8px;padding:9px 10px}#hyf-analytics-panel p{flex-basis:100%}#hyf-analytics-panel .hyf-choice{margin-left:auto}}
