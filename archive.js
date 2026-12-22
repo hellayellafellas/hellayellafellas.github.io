@@ -1816,6 +1816,25 @@ const hyfRewriteLinks=markup=>markup.replace(/href="#([a-z0-9-]+)"/g,(full,key)=
 // Keep citation links (#sources/sNN) intact for consented analytics and previous shared URLs.
 for(const [key,p] of Object.entries(pages)){const before=p.html;p.html=()=>hyfRewriteLinks(before());}
 
+
+// Private Google Form contribution workflow; only the public responder URL is exposed.
+const hyfContributionForm="https://docs.google.com/forms/d/e/1FAIpQLSdcwMIMMsPWwelb-Igt8y189UHW6ZmJkoyyIRR_aNArJ24yIg/viewform?usp=publish-editor";
+
+const hyfContributeButton=(label="Share your story",style="button")=>'<a class="'+style+'" href="'+hyfContributionForm+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a>';
+const hyfFormPrivacy='Responses go privately to the archive editor. Your publication preference is respected; nothing is published automatically. You may provide your name or nickname, or contribute anonymously. Contact details are optional.';
+const hyfUseContributionForm=(key,markup)=>{
+ let text=markup.replace(/<form id="memory-form"[^>]*>[\s\S]*?<\/form>/,'<div class="note"><h3>Submit a memory, update or correction</h3><p>'+hyfFormPrivacy+'</p><p>'+hyfContributeButton("Submit your contribution")+'</p><small>Opens the HYF Google Form in a new tab.</small></div>');
+ text=text.replace(/<section class="hof-contribute">[\s\S]*?<\/section>/,()=>'<section class="hof-contribute"><h2>Contribute to this profile</h2><p>Were you there? Are you the artist? Share a memory, update, missing music link or historical correction. Include the DJ’s name in your response.</p><p>'+hyfFormPrivacy+'</p><p>'+hyfContributeButton("Submit a profile contribution")+'</p><small>Opens the HYF Google Form in a new tab.</small></section>');
+ text=text.replace("To add your professional or creative work, prepare a story in the contribution form and include the public links you want associated with your profile. The current form exports a local draft; no material is submitted or published automatically.","To add your professional or creative work, submit your story and public links privately through the HYF contribution form. Nothing is published automatically.");
+ text=text.replace("A dedicated public corrections contact may be established by the site owner.","Send corrections, new historical evidence or removal requests through the private HYF contribution form.");
+ text=text.replace(/<a class="button" href="\/voices\/">Add your story<\/a>/g,hyfContributeButton("Add your story"));
+ text=text.replace(/<a class="button secondary" href="\/voices\/">Share your HYF story<\/a>/g,hyfContributeButton("Share your HYF story","button secondary"));
+ if(key==="home")text=text.replace('<a class="button secondary" href="#musicfiles">Download music</a>','<a class="button secondary" href="#musicfiles">Download music</a>'+hyfContributeButton("Share your story","button secondary"));
+ if(key==="about")text=text.replace('<p><a href="/sources/">Review the source index</a></p>','<p>'+hyfContributeButton("Submit a correction or request")+'</p><p><a href="/sources/">Review the source index</a></p>');
+ return text;
+};
+for(const [key,p] of Object.entries(pages)){const old=p.html;p.html=()=>hyfUseContributionForm(key,old());}
+
 const view=document.getElementById("view");
 const search=document.getElementById("search");
 const menu=document.getElementById("menu-button");
