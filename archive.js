@@ -1807,10 +1807,21 @@ annEvent("ENLIGHTENED",["s822"],[["s822","Contemporary Hypnotika release promoti
 const annLarry=pages.larry.html; pages.larry.html=()=>annLarry().replace("Audience engagement during Larry Le’s professional speaking work. Founder-supplied photograph; event and date not yet established. "+cite("s686"),"Larry Le at CONNECT 2019, Master Networks’ national conference, April 26–27, 2019, Hilton Dallas/Plano Granite Park, Plano, Texas. Robots LLC was a conference sponsor. Exact presentation day and time remain unconfirmed. "+cite("s686","s812","s813","s814"));
 const annAbout=pages.about.html;pages.about.html=()=>annAbout().replace("Recordings are not hosted or offered for download.","The archive does not host music recordings. Some entries link to files hosted by external collectors; availability and permission to redistribute are not established by catalog inclusion.");
 
+
+// Canonical readable routes, preserving existing deep-link hash routes and citation tracking.
+const hyfPublicPaths={"home": "/", "artists": "/djs/", "downloads": "/music/", "sceneartists": "/scene/", "jonny": "/jonny-angel/", "aznpride": "/azn-pride/", "eighties": "/asian-american-life-1980s/", "nineties": "/asian-american-life-1990s/", "aughts": "/asian-american-life-2000s/", "websites": "/archive/", "alumni": "/alumni/", "legacy": "/alumni/directory/", "larry": "/alumni/larry-le/", "toan": "/alumni/toan-tran/", "james": "/alumni/james-wang/", "luu": "/alumni/anthony-luu/", "john": "/alumni/john-hoang/", "history": "/history/", "events": "/events/", "flyers": "/flyers/", "music": "/asian-breakbeat/", "community": "/community/", "philosophy": "/philosophy/", "testimonials": "/voices/", "mentions": "/public-record/", "sources": "/sources/", "collaborators": "/collaborators/", "videoindex": "/video-index/", "recordings": "/recordings/", "about": "/about/", "explained": "/what-is-hyf/", "playbook": "/start-your-own-hyf/"};
+
+const hyfPageLink=key=>hyfPublicPaths[key]||(key.startsWith("dj-")?"/djs/"+key.slice(3)+"/":"#"+key);
+const hyfRewriteLinks=markup=>markup.replace(/href="#([a-z0-9-]+)"/g,(full,key)=>Object.hasOwn(hyfPublicPaths,key)?'href="'+hyfPublicPaths[key]+'"':full);
+// Keep citation links (#sources/sNN) intact for consented analytics and previous shared URLs.
+for(const [key,p] of Object.entries(pages)){const before=p.html;p.html=()=>hyfRewriteLinks(before());}
+
 const view=document.getElementById("view");
 const search=document.getElementById("search");
 const menu=document.getElementById("menu-button");
 const sidebar=document.getElementById("site-nav");
+document.querySelectorAll(".sidebar a[href^='#'], .masthead a[href^='#'], footer a[href^='#']").forEach(a=>{const key=a.getAttribute("href").slice(1);if(Object.hasOwn(hyfPublicPaths,key))a.setAttribute("href",hyfPublicPaths[key]);});
+
 function closeMenu(){sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
 menu.addEventListener("click",()=>{const next=!sidebar.classList.contains("open");sidebar.classList.toggle("open",next);menu.setAttribute("aria-expanded",String(next));});
 function navigateSearch(){const q=search.value.trim();if(q){window.hyfQueryRoute("search",q,location.hash==="#search");render();}}
@@ -1820,7 +1831,7 @@ function searchPage(q){
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
   const matches=Object.entries(pages).filter(([k,p])=>terms.every(t=>(p.title+" "+p.description+" "+p.html().replace(/<[^>]+>/g," ")).toLowerCase().includes(t))).sort((a,b)=>Number(terms.every(t=>b[1].title.toLowerCase().includes(t)))-Number(terms.every(t=>a[1].title.toLowerCase().includes(t))));
   const refs=sources.filter(s=>terms.every(t=>(s.name+" "+s.detail+" "+s.date+" "+types[s.type]).toLowerCase().includes(t)));
-  const result=matches.map(([k,p])=>'<a class="result" href="'+(k==="jonny"?jonnyLink56:k==="aznpride"?prideLink56:historyLinks57[k]||(k.startsWith("dj-")&&hosted56?"djs/"+k.slice(3)+"/":"#"+k))+'"><span class="tag">Archive article</span><h3>'+p.title+'</h3><p>'+p.description+'</p></a>').join("")+refs.map(s=>'<a class="result" href="#sources/'+s.id+'">'+badge(s.type)+'<h3>'+s.name+'</h3><p>'+s.detail+'</p></a>').join("");
+  const result=matches.map(([k,p])=>'<a class="result" href="'+(k==="jonny"?jonnyLink56:k==="aznpride"?prideLink56:hyfPageLink(k))+'"><span class="tag">Archive article</span><h3>'+p.title+'</h3><p>'+p.description+'</p></a>').join("")+refs.map(s=>'<a class="result" href="#sources/'+s.id+'">'+badge(s.type)+'<h3>'+s.name+'</h3><p>'+s.detail+'</p></a>').join("");
   return head("Search results","Results for &ldquo;"+escapeHTML(q)+"&rdquo; · "+(matches.length+refs.length)+" matches")+'<div class="article-body">'+(result||'<div class="empty">No matches. Try a DJ name, a city, an event or a year.</div>')+'</div>';
 }
 let dialog;
@@ -1902,7 +1913,7 @@ function render(){
   document.getElementById("seo-description")?.setAttribute("content",description);
   document.getElementById("seo-og-title")?.setAttribute("content",pageTitle);
   document.getElementById("seo-og-description")?.setAttribute("content",description);
-  document.querySelectorAll(".nav-link").forEach(a=>{const navCurrent=current.startsWith("dj-")?"artists":["larry","jonny","toan","james","john","luu"].includes(current)?"alumni":["recordings","videoindex","musicfiles","collaboratormusic","collaboratorfiles"].includes(current)?"downloads":current;const on=a.hash==="#"+navCurrent||(navCurrent==="artists"&&a.getAttribute("href")==="djs/")||(navCurrent==="aznpride"&&a.getAttribute("href")==="azn-pride/")||(historyLinks57[current]&&a.getAttribute("href")===historyLinks57[current])||(current==="jonny"&&(a.getAttribute("href")==="jonny-angel/"||a.hash==="#jonny"));a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.querySelectorAll(".nav-link").forEach(a=>{const navCurrent=current.startsWith("dj-")?"artists":["larry","jonny","toan","james","john","luu"].includes(current)?"alumni":["recordings","videoindex","musicfiles","collaboratormusic","collaboratorfiles"].includes(current)?"downloads":current;const on=a.hash==="#"+navCurrent||a.getAttribute("href")===hyfPublicPaths[navCurrent]||a.pathname===hyfPublicPaths[navCurrent]||(navCurrent==="artists"&&a.getAttribute("href")==="djs/")||(navCurrent==="aznpride"&&a.getAttribute("href")==="azn-pride/")||(historyLinks57[current]&&a.getAttribute("href")===historyLinks57[current])||(current==="jonny"&&(a.getAttribute("href")==="jonny-angel/"||a.hash==="#jonny"));a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   closeMenu();
   window.scrollTo({top:0,behavior:"instant"});
   if(current==="sources"&&/^s\d+$/.test(sub)){const item=document.getElementById(sub);if(item){item.classList.add("highlight");requestAnimationFrame(()=>item.scrollIntoView({block:"start",behavior:"instant"}));}}
