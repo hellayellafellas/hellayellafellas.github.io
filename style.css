@@ -292,3 +292,11 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 .jonny-lead-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;}
 .jonny-lead-actions .button{margin:0;}
 @media(max-width:780px){.jonny-pride-lead{grid-template-columns:minmax(0,1fr);gap:12px}.jonny-lead-art img{max-width:230px}.jonny-lead-actions{gap:10px;}}
+
+.jonny-featured-links{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.jonny-featured-links a{display:flex;flex-direction:column;gap:5px;padding:14px 15px;background:#fafafa;border:1px solid #d6d6d6;border-left:3px solid #b71d24;border-radius:3px;text-decoration:none!important;color:#303030;}
+.jonny-featured-links a:hover,.jonny-featured-links a:focus-visible{background:#fff5f5;border-color:#b71d24;}
+.jonny-featured-links strong{font-size:17px;color:#a51d24;line-height:1.25;}
+.jonny-featured-links span{font-size:12px;line-height:1.45;}
+.jonny-featured-links .jonny-feature-type{text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:.08em;color:#666;}
+@media(max-width:650px){.jonny-featured-links{grid-template-columns:minmax(0,1fr);gap:9px;}}
