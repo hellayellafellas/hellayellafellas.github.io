@@ -1867,6 +1867,19 @@ pages.aznpride.html=()=>{
  return html.slice(0,ix[0])+hero+section(1)+section(0)+section(5)+section(6)+section(7)+section(3)+section(8)+section(4)+section(9);
 };
 
+// Recognizable HYF alumni artwork leads the AZN Pride story.
+const aznBeforeJonnyLead=pages.aznpride.html;
+pages.aznpride.html=()=>{
+ const html=aznBeforeJonnyLead();
+ const opening='<section class="azn-intro" aria-labelledby="azn-intro-heading">';
+ const old='<h2>Jonny Angel: art that traveled beyond the scene</h2>';
+ const next='<h2>Early web communities and lasting influence</h2>';
+ const intro=html.indexOf(opening),start=html.indexOf(old),end=html.indexOf(next,start);
+ if(intro<0||start<=intro||end<=start)return html;
+ const feature=`<section class="azn-intro jonny-pride-lead" aria-labelledby="jonny-pride-heading"><figure class="jonny-lead-art"><a href="/jonny-angel/" aria-label="Explore Jonny Angel’s Got Rice artwork and HYF history"><img src="/assets/jonny-got-rice-reference.webp" alt="The recognizable Got Rice? character illustrated by Jonny Ngo (Jonny Angel)" width="454" height="340" fetchpriority="high"></a><figcaption>Got Rice? · Jonny Angel artwork reference ${cite("s786")}</figcaption></figure><div class="azn-intro-copy"><p class="kicker">HYF member · AZN Pride artist</p><h2 id="jonny-pride-heading">Jonny Ngo (Jonny Angel): The artist who helped shape AZN Pride</h2><p>Recognize this character? Jonny’s <strong>Got Rice?</strong> and other illustrations became familiar imagery on Asian Avenue, personal websites and messaging profiles. His cultural influence is documented in the 2025 <em>Rebel Yellow</em> profile and the 2022 book <em>RISE: A Pop History of Asian America</em>. ${cite("s61","s772","s774","s775")}</p><p><strong>The HYF connection:</strong> Founder Larry Le identifies Jonny as an HYF member. Jonny discusses HYF parties and flyer design in his 2026 Walmak Podcast interview. ${cite("s14")}</p><div class="jonny-lead-actions"><a class="button" href="/jonny-angel/">Explore Jonny’s HYF &amp; AZN legacy</a> ${external(sources.find(x=>x.id==="s61").url,"Read the published profile")}</div></div></section>`;
+ return html.slice(0,intro)+feature+html.slice(intro,start)+html.slice(end);
+};
+
 const view=document.getElementById("view");
 const search=document.getElementById("search");
 const menu=document.getElementById("menu-button");

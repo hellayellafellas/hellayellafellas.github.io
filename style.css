@@ -282,3 +282,13 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 .azn-intro-copy p:last-child{margin-bottom:0;}
 .azn-context-label{font-size:12px;color:#666;}
 @media(max-width:780px){.azn-intro{grid-template-columns:minmax(0,1fr);gap:15px;padding:14px;margin:6px 0 24px;}.azn-intro-copy h2{font-size:24px;}}
+
+/* Lead with the instantly recognizable Got Rice? artwork. */
+.jonny-pride-lead{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);background:#fff;gap:24px;}
+.jonny-lead-art{padding:0;margin:0;text-align:center;align-self:center;min-width:0;}
+.jonny-lead-art a{display:block;}
+.jonny-lead-art img{display:block;width:min(100%,330px);height:auto;margin:0 auto;border:0;object-fit:contain;}
+.jonny-lead-art figcaption{font-size:12px;color:#666;margin-top:6px;}
+.jonny-lead-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;}
+.jonny-lead-actions .button{margin:0;}
+@media(max-width:780px){.jonny-pride-lead{grid-template-columns:minmax(0,1fr);gap:12px}.jonny-lead-art img{max-width:230px}.jonny-lead-actions{gap:10px;}}
