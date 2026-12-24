@@ -2281,6 +2281,18 @@ const jeffOrderRow=legacyPeople.splice(jeffOrderIndex,1)[0];
 const omarOrderIndex=legacyPeople.findIndex(r=>r[0]==="Omar Espinola · VJ Taboo");
 legacyPeople.splice(omarOrderIndex+1,0,jeffOrderRow);
 
+// James Wang personally confirmed his Distinguished Alumni profile in prelaunch review, as reported by the founder.
+const jamesApprovalId=hallSource("James Wang — distinguished alumni profile approval","Larry Le reported on December 24, 2026 that Wang had reviewed, verified and approved his Distinguished Alumni profile. This is founder-relayed approval; private correspondence is not reproduced.","","December 24, 2026","recollection");
+sources.find(s=>s.id===jamesApprovalId).type="primary";
+const jamesApprovalText='<p class="note"><strong>Published with permission.</strong> James Wang reviewed, verified and approved his Distinguished Alumni profile on December 24, 2026. '+cite(jamesApprovalId)+'</p>';
+const jamesApprovalOld=pages.james.html;
+pages.james.html=()=>jamesApprovalOld().replace('<div class="article-body">','<div class="article-body">'+jamesApprovalText);
+const jamesApprovalCards=pages.alumni.html;
+pages.alumni.html=()=>jamesApprovalCards().replace('<h2>James Wang · DJ GhostChild</h2>','<h2>James Wang · DJ GhostChild</h2><p class="small-copy"><strong>Published with permission.</strong> '+cite(jamesApprovalId)+'</p>');
+const jamesApprovalRow=legacyPeople.find(x=>x[0].startsWith("James Wang ·"));
+jamesApprovalRow[2]+=" Published with permission; Wang reviewed, verified and approved his profile in December 2026.";
+jamesApprovalRow[4].push(jamesApprovalId);
+
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
