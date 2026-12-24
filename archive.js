@@ -2338,6 +2338,112 @@ pages.alumni.html=()=>featuredBeforeOrder()
   return open+cards.sort((a,b)=>orderIndex(a.match(/<h2>(.*?)<\/h2>/)[1])-orderIndex(b.match(/<h2>(.*?)<\/h2>/)[1])).join("")+close;
  });
 
+
+// Old-school music index: reuse the archive catalog and the founder's playlist sequence.
+hyfPublicPaths.musiclist="/music/list/";
+const listViewPlaylist=[["cWmf26ow-t4","Opening videos","Happy 21st Birthday HYF"],["mUA5ed9eHDM","Opening videos","FORTUNE"],["jX7QoXk6z0k","Opening videos","HOSTAGE"],["Fd-9ZwDHE40","Full mixes / sets — artist grouped","GhostChild / dFly – Volume 2"],["pfUChub4XB4","Full mixes / sets — artist grouped","GhostChild / dFly – Volume 2 (alternate)"],["N9q8E3b2ZV0","Full mixes / sets — artist grouped","Super T – Volume 1"],["P8Z7Qgi9T2c","Full mixes / sets — artist grouped","Filet Mignam – Ebola 3"],["FdB7xDCbaaE","Full mixes / sets — artist grouped","Smooth T – Facebook Live"],["VU8splXNIRM","Full mixes / sets — artist grouped","Smooth T – Live Mix"],["HSqVe9F0dsM","Full mixes / sets — artist grouped","Rocky K / Smooth T – Throwback duo set"],["QW_xhQgPPM0","Full mixes / sets — artist grouped","Smooth T – Throwback Breakbeat & Freestyle Volume 1"],["_wnvAR_GTe4","Full mixes / sets — artist grouped","GReddy / Slim Tim – Volume 1"],["Zt8fkWxmhjQ","Full mixes / sets — artist grouped","GReddy / Slim Tim – Volume 2"],["bfNAk7IR89w","Full mixes / sets — artist grouped","GReddy / Slim Tim – Volume 3"],["kF9EF7z8LoU","Full mixes / sets — artist grouped","GReddy – Volume 3"],["jOFeCGJu-Fo","Full mixes / sets — artist grouped","GReddy – Volume 5"],["nw8aeaAIigI","Full mixes / sets — artist grouped","GReddy – Volume 5 (alternate)"],["psCc5dExSz8","Full mixes / sets — artist grouped","Slim Tim – Volume 3"],["CzjwIHX8qYU","GhostChild / dFly Volume 2","01 In My Dreams"],["KigZgxR0O5I","GhostChild / dFly Volume 2","02 Cloudless Sky"],["Hb8-MYzWDDk","GhostChild / dFly Volume 2","03 Take Me Up to Heaven"],["OCGOXeJh2f8","GhostChild / dFly Volume 2","04 Can't Live a Day"],["zbtf22Hgi-M","GhostChild / dFly Volume 2","05 Anchor Song"],["XPLaP30wYqc","GhostChild / dFly Volume 2","06 Choppin"],["n4M58xNgBK0","GhostChild / dFly Volume 2","07 Southern Sun"],["lN3Wgi-M0Kc","GhostChild / dFly Volume 2","08 High on Life"],["bL6WFMvfKTI","GhostChild / dFly Volume 2","09 Fly with Me"],["7jhVKaG8Uqs","GhostChild / dFly Volume 2","10 Cookies Cream"],["JuUL8UzKCIM","GhostChild / dFly Volume 2","11 Rachel's Song"],["2vLPKyxlagk","GhostChild / dFly Volume 2","12 Storm"],["2sQx0QWneAs","GhostChild / dFly Volume 2","13 G-Licious"],["2zOmVxTiNiw","GhostChild / dFly Volume 2","14 I Know You"],["ZI0iL__Fxo4","GhostChild / dFly Volume 2","15 Prepare"],["pduIIRgauL8","GhostChild / dFly Volume 2","01 In My Dreams (88K upload)"],["NRAjtuW-yJk","GhostChild / dFly Volume 2","02 Cloudless Sky"],["3DUqYA79fqo","GhostChild / dFly Volume 3: Dreams From Above","Intro"],["TcloFnmY0fw","GhostChild / dFly Volume 3: Dreams From Above","Angel's Kiss"],["ptKeRuIiT3U","GhostChild / dFly Volume 3: Dreams From Above","Come On"],["4q5T_UsMaRM","GhostChild / dFly Volume 3: Dreams From Above","Do Your Thang"],["85Osj5dXMWQ","GhostChild / dFly Volume 3: Dreams From Above","All Out Of Love"],["2baScUf4ETw","GhostChild / dFly Volume 3: Dreams From Above","What You Need"],["-RIIjPJ3vqA","GhostChild / dFly Volume 3: Dreams From Above","Feelings"],["80eil9t2ns4","GhostChild / dFly Volume 3: Dreams From Above","In Love Again"],["mYCF0rDJlxA","GhostChild / dFly Volume 3: Dreams From Above","Fragile"],["v6rfMkAl9SA","GhostChild / dFly Volume 3: Dreams From Above","Angel Eyes"],["MnLTIFBINn8","GhostChild / dFly Volume 3: Dreams From Above","Silent Heart"],["BPsKLFtnZKI","GhostChild / dFly Volume 3: Dreams From Above","Sunrise"],["AowQS8eGa9k","GhostChild / dFly Volume 3: Dreams From Above","Losing My Religion"],["8TlwWkRCawc","GhostChild / dFly Volume 3: Dreams From Above","Dreams From Above"],["jBrVFsDmDNk","GhostChild / dFly Volume 3: Dreams From Above","Elements 2003"],["lg7KyQtSh6M","GhostChild / dFly — alternate uploads","GhostChild / dFly – In My Dreams (alternate)"],["OGJR6kiW72E","GhostChild / dFly — alternate uploads","GhostChild / dFly – When Angels Kiss (alternate)"],["8aePGzqCc8o","GhostChild / dFly — alternate uploads","GhostChild / dFly – Noemi: When Angels Kiss (KTMan upload)"],["XLa2zUcY3Qc","GhostChild / dFly — alternate uploads","GhostChild / dFly – Shine: Feelings (alternate)"],["2R9rCzOfjZo","GhostChild / dFly — alternate uploads","GhostChild / dFly – Dreams from Above (alternate)"],["kt-5WXczXGs","GhostChild / dFly — alternate uploads","GhostChild / dFly – Elements (alternate)"],["zFrB2hsGaog","HYF — Enlightened Volume 1","Eyes to Sleep"],["owX12nAQmxQ","HYF — Enlightened Volume 1","Give It Filet Feat Stevie"],["_rdMgjReFBc","HYF — Enlightened Volume 1","I Feel You Feat Digitonium"],["Qg9toKqtJRE","HYF — Enlightened Volume 1","All I Need Is Time Feat Stevie"],["CcC4OhQBKD8","HYF — Enlightened Volume 1","Burned With Desire"],["yXIQFW8Pglc","HYF — Enlightened Volume 1","Shine Feat Stevie"],["_u1FH9ymlwg","HYF — Enlightened Volume 1","Shine On Me"],["NBpHbjww4mM","HYF — Enlightened Volume 1","Not Gonna Stop Us"],["8M1TD2Bjt58","HYF — Enlightened Volume 1","Miss You So Much"],["pShj1x7RpvQ","HYF — Enlightened Volume 1","Toxic Dtox Mix"],["VEP8pGXwpZI","HYF — Enlightened Volume 1","Beachball Cruisin' Nailin & Kane"],["xaq_6-LS6sk","HYF — Enlightened Volume 1","Anthem 5 Feat Stevie"],["5f6Hu1IJJCM","HYF — Enlightened Volume 1","So Sad 2k4"],["oFAsAbc5quM","HYF — Enlightened Volume 1","Fearless"],["pzf33T3kpao","HYF — Enlightened Volume 1","I'm Alone"],["ZZ83BJpOQuE","HYF — Enlightened Volume 1","So Pure Hybrid Impurity Mix"],["iyQuTKzP3zo","Smooth T — individual tracks","Smooth T ft. Stevie – Deal: Shine"],["AqV83nfkNmk","Smooth T — individual tracks","Smooth T / DSG – No Gravity"],["NBQEGQ-Gebo","Smooth T — individual tracks","Smooth T – The One"],["HYuYOfO8Dsc","Prada G — ReVibe","With You"],["hu3SWhdTyFY","Prada G — ReVibe","Dreaming of You"],["CLXkcz43u8E","Prada G — ReVibe","Running"],["lFNoiiuEp6w","Prada G — ReVibe","Sky Falls Down"],["gS9cpO75d9I","Prada G — ReVibe","Beautiful"],["u4ocYu54Z-w","Prada G — ReVibe","Simple Love"],["5W_gkTKi92Q","Prada G — ReVibe","White Flag"],["5e9qbjrUwck","Prada G — ReVibe","Close To You"],["VgoNwyzPXPc","Prada G — ReVibe","Gangsta Girl"],["pDNwHCNXnDE","Prada G — ReVibe","Speak In Sympathy"],["wZyfUK_iRzU","Prada G — ReVibe","Die Without You"],["QsY-1P2T-9I","Prada G — Ntrance Part 1","01 Ecstasy"],["c7YE3U4RB-w","Prada G — Ntrance Part 1","02 Do You know"],["P2zpgrsoAzU","Prada G — Ntrance Part 1","03 Summer Solstice"],["hPIvQuAci58","Prada G — Ntrance Part 1","04 Whisper"],["R65G5VbWaAw","Prada G — Ntrance Part 1","05 Fragile"],["XJ4TjfCMelg","Prada G — Ntrance Part 1","06 Satellite"],["WmDEpEaKu3o","Prada G — Ntrance Part 1","07 Truly"],["SrWiUe8rmpI","Prada G — Ntrance Part 1","08 Sincere For You"],["rYXUNnN30hs","Prada G — Ntrance Part 1","09 Follow You"],["dPi2tELXGP8","Prada G — Ntrance Part 1","10 Where Are You Now"],["YykFivmcU4M","Prada G — Ntrance Part 1","11 Cherish The Day"],["R8oUuIMT9jI","Prada G — Ntrance Part 1","12 Journey Of Love"],["n2u2TXsFnjg","Prada G — Ntrance Part 1","13 Beautiful Things"],["55mg8Egt4rQ","Prada G — Ntrance Part 1","14 Deeper"],["4_35Ea8k71I","GReddy / Slim Tim Volume 2","01 Intro"],["1_luRMPZ5EY","GReddy / Slim Tim Volume 2","02"],["Jud-F9nU0C4","GReddy / Slim Tim Volume 2","03"],["Ga0WbJ9ia8A","GReddy / Slim Tim Volume 2","04"],["t4NK_jTk-sM","GReddy / Slim Tim Volume 2","05 It's a Fine Day"],["Cmi2bSBRRd0","GReddy / Slim Tim Volume 2","08"],["yEUYfP851HY","GReddy / Slim Tim Volume 2","09"],["ZxD3XEGtBAQ","GReddy / Slim Tim Volume 2","10 Tremble"],["LHniUDWU674","GReddy / Slim Tim Volume 2","12 Tears in May"],["CQ4PNHsQ0DM","GReddy / Slim Tim Volume 2","13"],["q5s16pJauW0","GReddy / Slim Tim — other tracks","GReddy – No Gravity"],["-6S1F-QFvoM","GReddy / Slim Tim — other tracks","GReddy / Slim Tim – Cloudless Sky"],["o820WuMFqqw","GReddy / Slim Tim — other tracks","GReddy – Close My Eyes Forever"],["1S38esixZA8","GReddy / Slim Tim — other tracks","GReddy / Slim Tim – Somebody's Watching Me"],["JyxWgbj0waQ","GReddy / Slim Tim — other tracks","GReddy / Slim Tim – Like This"],["imcnKyLxxVM","GReddy / Slim Tim — other tracks","GReddy / Slim Tim – Tears In May (alternate)"],["bs5qSYvfL4g","Slim Tim / Fos — individual tracks","Slim Tim – Deal: Shine"],["9CcZ8rMnwpw","Slim Tim / Fos — individual tracks","Slim Tim – Shine (alternate upload)"],["xUWFnoY1XtM","Slim Tim / Fos — individual tracks","Slim Tim – 08 Sea of Love"],["h-cSu4iI35E","Slim Tim / Fos — individual tracks","Slim Tim – The Sound of Goodbye"],["FuFlt_oatMI","Slim Tim / Fos — individual tracks","Slim Tim – Mike Koglin: The Silence"],["IO6OQrobAPU","Slim Tim / Fos — individual tracks","Slim Tim – Castor & Pollux: Serenity"],["cGZIbjzkwCI","Slim Tim / Fos — individual tracks","Slim Tim / Fos – Tears"],["pIudwilB7kY","Slim Tim / Fos — individual tracks","Slim Tim / Fos – Drowning"],["xsoVNwAZrcY","Slim Tim / Fos — individual tracks","Slim Tim at City Light Electronic Music Fest (performance footage)"],["HyCvUUw7v6I","Stevie So Fly — individual tracks","Shhhadee / Stevie So Fly – Game Over"],["wCoKruW5_rE","Stevie So Fly — individual tracks","Stevie So Fly – Euphoric Eyes"],["8zrA1VGEX4U","Undated HYF artist tracks and alternates","Velvet Skies (artist credit to confirm)"],["uJIZqBRXJf0","Optional context","Hot Import Nights UK / Fast Car DVD"]];
+const listViewYTId=u=>String(u).match(/(?:[?&]v=|youtu\.be\/)([\w-]{11})/)?.[1]||"";
+const listViewOrder=new Map(listViewPlaylist.map(([id,section,title],i)=>[id,{i,section,title}]));
+const listViewAliases=[
+ [/ghostchild|dfly/i,"DJ GhostChild / DJ dFly"],
+ [/super\s*t/i,"DJ Super T"],
+ [/filet/i,"DJ Filet Mignam"],
+ [/smooth\s*t/i,"DJ Smooth T"],
+ [/prada\s*g/i,"DJ Prada G"],
+ [/greddy/i,"DJ GReddy / DJ Slim Tim"],
+ [/slim\s*tim|dj fos/i,"DJ Slim Tim / DJ Fos"],
+ [/stevie/i,"DJ Stevie So Fly"]
+];
+const listViewArtistGroup=r=>{
+ if(/Enlightened Volume 1|HYF various DJs/i.test(r.title+" "+r.artist)||r.playlistSection==="HYF — Enlightened Volume 1")return "HYF — Enlightened Vol. 1";
+ if(r.playlistSection==="Opening videos")return "HYF archive videos";
+ for(const [re,label] of listViewAliases)if(re.test(r.artist))return label;
+ return r.artist;
+};
+const listViewGroupRank=label=>{
+ if(label==="HYF archive videos")return -1;
+ if(label==="HYF — Enlightened Vol. 1")return 4;
+ const idx=listViewAliases.findIndex(x=>x[1]===label);
+ return idx<0?10:idx<4?idx:idx+1;
+};
+const listViewPlaylistArtist=(section,title,id)=>{
+ if(section==="Opening videos")return "HELLAYELLAFELLAS";
+ if(section==="Optional context"||title.includes("credit to confirm"))return "Context / credit to confirm";
+ if(section.includes("GhostChild"))return "DJ GhostChild / DJ dFly";
+ if(section.includes("GReddy"))return "DJ GReddy / DJ Slim Tim";
+ if(section.includes("Prada G"))return "DJ Prada G";
+ if(section==="HYF — Enlightened Volume 1")return "HYF various DJs";
+ const prefix=title.split(" – ")[0];
+ if(/GhostChild|dFly/i.test(prefix))return "DJ GhostChild / DJ dFly";
+ if(/GReddy/i.test(prefix))return /Slim Tim/i.test(prefix)?"DJ GReddy / DJ Slim Tim":"DJ GReddy";
+ if(/Slim Tim/i.test(prefix))return /Fos/i.test(prefix)?"DJ Slim Tim / DJ Fos":"DJ Slim Tim";
+ if(/Smooth T|Rocky K/i.test(prefix))return "DJ Smooth T";
+ if(/Super T/i.test(prefix))return "DJ Super T";
+ if(/Filet/i.test(prefix))return "DJ Filet Mignam";
+ if(/Stevie/i.test(prefix))return "DJ Stevie So Fly";
+ return prefix;
+};
+const listViewRows=()=>{
+ const rows=unifiedMusic.map(r=>({...r,links:r.links.map(l=>[...l]),files:[...r.files]}));
+ const byVideo=new Map();
+ for(const r of rows)for(const l of r.links)if(l[0]==="YouTube"){const id=listViewYTId(l[1]);if(id&&!byVideo.has(id))byVideo.set(id,r);}
+ const album=(artist,title)=>rows.find(r=>r.artist===artist&&r.title===title);
+ const targetFor={
+  "pfUChub4XB4":()=>album("DJ GhostChild / DJ dFly","Volume 2"),
+  "psCc5dExSz8":()=>album("DJ Slim Tim","Volume 3"),
+  "CzjwIHX8qYU":()=>byVideo.get("pduIIRgauL8"),
+  "KigZgxR0O5I":()=>byVideo.get("NRAjtuW-yJk"),
+  "kt-5WXczXGs":()=>byVideo.get("jBrVFsDmDNk"),
+  "2R9rCzOfjZo":()=>byVideo.get("8TlwWkRCawc")
+ };
+ for(const [id,section,title] of listViewPlaylist){
+  let r=byVideo.get(id)||targetFor[id]?.();
+  if(!r){
+   const context=section==="Optional context"||title.includes("credit to confirm");
+   r={artist:listViewPlaylistArtist(section,title,id),title,kind:section==="Opening videos"||context?"Archive video":section.includes("Full")?"Mix / collection":"Track",links:[],files:[],note:"Public video title and identifier; source edition not audio-verified.",core:!context};
+   rows.push(r);
+  }
+  if(!r.links.some(l=>l[0]==="YouTube"&&listViewYTId(l[1])===id)){r.links.push(["YouTube",musicURL(id),"Public video listing; alternate editions not audio-verified"]);byVideo.set(id,r);}
+  r.playlistSection=r.playlistSection||section;
+  if(section==="GhostChild / dFly Volume 2"&&r.kind==="Track"){r.artist="DJ GhostChild / DJ dFly";if(/^[0-9]{2} /.test(title))r.title="Volume 2 — "+title;}
+  if(section==="Opening videos")r.kind="Archive video";
+ }
+ // The list references all catalog records; no music hosted or fetched.
+ return rows;
+};
+const listViewPosition=r=>Math.min(...r.links.filter(l=>l[0]==="YouTube").map(l=>listViewOrder.get(listViewYTId(l[1]))?.i??Infinity),Infinity);
+const listViewBucket=r=>r.playlistSection==="Opening videos"?0:!r.core?3:/Mix \/ collection|Live set/.test(r.kind)?1:2;
+const listViewRow=r=>{
+ const links=r.links.filter(l=>/^https?:\/\//i.test(l[1]));
+ const platformList=links.filter(l=>!["Fan request","Reply","Collector response"].includes(l[0]));
+ const byPlatform={};
+ for(const [label,url,note] of platformList){const k=label;byPlatform[k]??=[];if(!byPlatform[k].some(x=>x.url===url))byPlatform[k].push({url,note});}
+ const preferred=["YouTube","SoundCloud","Mixcloud"];
+ const platforms=Object.keys(byPlatform).sort((a,b)=>(preferred.indexOf(a)<0?9:preferred.indexOf(a))-(preferred.indexOf(b)<0?9:preferred.indexOf(b)));
+ const a=platforms.flatMap(label=>byPlatform[label].map((v,i)=>external(v.url,label+(byPlatform[label].length>1?" "+(i+1):""))));
+ const files=r.files.map((f,i)=>external(f.preview||f.download,escapeHTML(f.format||"File")+" file"+(r.files.filter(x=>x.format===f.format).length>1?" "+(i+1):"")));
+ return '<div role="row" class="indexed hyf-list-row" data-group="'+escapeHTML(r.kind)+'" data-downloadable="'+(r.files.length?"yes":"no")+'" data-video="'+(r.links.some(l=>l[0]==="YouTube")?"yes":"no")+'" data-soundcloud="'+(r.links.some(l=>l[0]==="SoundCloud")?"yes":"no")+'" data-hyf-credit="'+(r.core?"yes":"no")+'"><div role="cell" class="hyf-list-title"><strong>'+escapeHTML(r.title)+'</strong><small>'+artistCreditMarkup(r.artist)+' · '+escapeHTML(r.kind)+'</small></div><div role="cell" class="hyf-list-platforms">'+(a.length?a.join('<span aria-hidden="true"> · </span>'):"—")+'</div><div role="cell" class="hyf-list-files">'+(files.length?files.join('<span aria-hidden="true"> · </span>'):"—")+'</div></div>';
+};
+const listViewMarkup=()=>{
+ const rows=listViewRows();
+ const ordered=rows.slice().sort((a,b)=>listViewBucket(a)-listViewBucket(b)||
+ listViewGroupRank(listViewArtistGroup(a))-listViewGroupRank(listViewArtistGroup(b))||
+ listViewArtistGroup(a).localeCompare(listViewArtistGroup(b))||
+ ((listViewBucket(a)===1&&a.artist===b.artist&&/^Volume \d+$/i.test(a.title)&&/^Volume \d+$/i.test(b.title))?Number(a.title.match(/\d+/)[0])-Number(b.title.match(/\d+/)[0]):0)||
+ listViewPosition(a)-listViewPosition(b)||a.title.localeCompare(b.title,undefined,{numeric:true}));
+ const sections=["HYF archive videos","Full CD mixes, albums & live sets","Individual tracks & artist catalogs","Collaborators & related context"];
+ const body=sections.map((name,bucket)=>{
+  const selection=ordered.filter(r=>listViewBucket(r)===bucket);
+  const groups=[...new Set(selection.map(listViewArtistGroup))];
+  const groupsHTML=groups.map(artist=>'<section class="hyf-list-group" data-file-artist><h3>'+escapeHTML(artist)+'</h3><div role="table" aria-label="'+escapeHTML(artist)+'"><div role="row" class="hyf-list-head"><span role="columnheader">Mix / track</span><span role="columnheader">Online links</span><span role="columnheader">File references</span></div>'+selection.filter(r=>listViewArtistGroup(r)===artist).map(listViewRow).join("")+'</div></section>').join("");
+  return '<section class="hyf-list-section" data-file-artist><h2>'+name+'</h2>'+groupsHTML+'</section>';
+ }).join("");
+ return head("HYF Music — List View","The old-school HYF.com music index: browse full mixes, albums and individual tracks by artist.")+'<div class="article-body hyf-music-list"><div class="actions"><a class="button secondary" href="/music/">Card view</a><a class="button" aria-current="page" href="/music/list/">List view</a><a class="button secondary" href="/djs/">DJ profiles</a></div><p>HYF artists first, full CD mixes and collections before individual songs. Tracks follow their original album order where known; dates and alternate editions remain provisional. Related collaborators are listed separately below.</p><p class="small-copy">Online links point to existing platform listings and file-reference pages. No recordings are hosted here; availability and permission to redistribute third-party files are not independently established.</p><div class="index-controls hyf-list-controls"><label>Find an artist or song<input type="search" data-index-search placeholder="GhostChild, Volume 2, Sunrise…"></label><label>Show<select data-index-group><option value="all">Everything</option><option value="hyf">HYF music</option><option value="scene">Collaborators / context</option><option value="youtube">YouTube</option><option value="soundcloud">SoundCloud</option><option value="files">File references</option></select></label><p data-index-count>'+rows.length+' records</p></div>'+body+'<p>Album sequencing and credits may be corrected as original releases are recovered. <a href="/music/">Return to the full card browser and detailed source notes.</a></p></div>';
+};
+pages.musiclist={title:"HYF Music — List View",description:"An old-school artist-organized index of HYF full mixes, albums, individual tracks, YouTube, SoundCloud and file references.",html:listViewMarkup};
+const oldMusicListLink=pages.downloads.html;
+pages.downloads.html=()=>oldMusicListLink().replace('<div class="music-hub-intro"><div class="actions">','<div class="music-hub-intro"><div class="actions"><a class="button" href="/music/list/">List view — all music</a>');
+
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
@@ -2393,7 +2499,7 @@ view.addEventListener("click",e=>{
 function filterIndex(){
  const q=view.querySelector("[data-index-search]"),g=view.querySelector("[data-index-group]");if(!q||!g)return;
  const terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
- view.querySelectorAll(".indexed").forEach(x=>{x.hidden=!(terms.every(t=>x.textContent.toLowerCase().includes(t))&&(g.value==="all"||g.value===x.dataset.group||(g.value==="files"&&x.dataset.downloadable==="yes")||(g.value==="youtube"&&x.dataset.video==="yes")||(g.value==="hyf"&&x.dataset.hyfCredit==="yes")||(g.value==="scene"&&x.dataset.hyfCredit==="no")||(g.value==="scenefiles"&&x.dataset.hyfCredit==="no"&&x.dataset.downloadable==="yes")));if(!x.hidden)n++;});
+ view.querySelectorAll(".indexed").forEach(x=>{x.hidden=!(terms.every(t=>x.textContent.toLowerCase().includes(t))&&(g.value==="all"||g.value===x.dataset.group||(g.value==="files"&&x.dataset.downloadable==="yes")||(g.value==="youtube"&&x.dataset.video==="yes")||(g.value==="soundcloud"&&x.dataset.soundcloud==="yes")||(g.value==="hyf"&&x.dataset.hyfCredit==="yes")||(g.value==="scene"&&x.dataset.hyfCredit==="no")||(g.value==="scenefiles"&&x.dataset.hyfCredit==="no"&&x.dataset.downloadable==="yes")));if(!x.hidden)n++;});
  const count=view.querySelector("[data-index-count]");
  if(count)count.textContent=n+" matching records";
  const musicTitle=view.querySelector("[data-music-results-title]");
@@ -2439,7 +2545,7 @@ function render(){
   document.getElementById("seo-description")?.setAttribute("content",description);
   document.getElementById("seo-og-title")?.setAttribute("content",pageTitle);
   document.getElementById("seo-og-description")?.setAttribute("content",description);
-  document.querySelectorAll(".nav-link").forEach(a=>{const navCurrent=current.startsWith("dj-")?"artists":["larry","jonny","toan","james","john","luu"].includes(current)?"alumni":["recordings","videoindex","musicfiles","collaboratormusic","collaboratorfiles"].includes(current)?"downloads":current;const on=a.hash==="#"+navCurrent||a.getAttribute("href")===hyfPublicPaths[navCurrent]||a.pathname===hyfPublicPaths[navCurrent]||(navCurrent==="artists"&&a.getAttribute("href")==="djs/")||(navCurrent==="aznpride"&&a.getAttribute("href")==="azn-pride/")||(historyLinks57[current]&&a.getAttribute("href")===historyLinks57[current])||(current==="jonny"&&(a.getAttribute("href")==="jonny-angel/"||a.hash==="#jonny"));a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.querySelectorAll(".nav-link").forEach(a=>{const navCurrent=current.startsWith("dj-")?"artists":["larry","jonny","toan","james","john","luu"].includes(current)?"alumni":["recordings","videoindex","musicfiles","collaboratormusic","collaboratorfiles","musiclist"].includes(current)?"downloads":current;const on=a.hash==="#"+navCurrent||a.getAttribute("href")===hyfPublicPaths[navCurrent]||a.pathname===hyfPublicPaths[navCurrent]||(navCurrent==="artists"&&a.getAttribute("href")==="djs/")||(navCurrent==="aznpride"&&a.getAttribute("href")==="azn-pride/")||(historyLinks57[current]&&a.getAttribute("href")===historyLinks57[current])||(current==="jonny"&&(a.getAttribute("href")==="jonny-angel/"||a.hash==="#jonny"));a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   closeMenu();
   if(localAnchor){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start",behavior:"instant"}));}else window.scrollTo({top:0,behavior:"instant"});
   if(current==="sources"&&/^s\d+$/.test(sub)){const item=document.getElementById(sub);if(item){item.classList.add("highlight");requestAnimationFrame(()=>item.scrollIntoView({block:"start",behavior:"instant"}));}}

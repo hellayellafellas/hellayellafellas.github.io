@@ -323,3 +323,22 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 #event-timeline,#flyer-gallery,#featured-events{scroll-margin-top:calc(var(--head) + 20px);margin:30px 0;padding-top:8px;border-top:1px solid var(--line)}
 
 #jeff-notable,#jeff-breaksgiving,#jeff-full-archive,#jeff-professional{scroll-margin-top:calc(var(--head) + 24px)}
+
+/* Old-school music list: compact, readable, and one row per catalog entry. */
+.hyf-music-list .hyf-list-controls { margin: 1.25rem 0; }
+.hyf-music-list .hyf-list-section { margin-top: 2rem; }
+.hyf-music-list .hyf-list-group { margin: 1.1rem 0 1.5rem; }
+.hyf-music-list .hyf-list-group h3 { margin: .5rem 0; }
+.hyf-music-list .hyf-list-head, .hyf-music-list .hyf-list-row { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.15fr) minmax(100px,.7fr); gap: .75rem; padding:.45rem .5rem; border-bottom:1px solid rgba(150,150,150,.22); align-items:baseline; }
+.hyf-music-list .hyf-list-head { font-size:.78rem; font-weight:bold; text-transform:uppercase; letter-spacing:.035em; }
+.hyf-music-list .hyf-list-row[hidden], .hyf-music-list section[hidden] { display:none !important; }
+.hyf-music-list .hyf-list-title small { display:block; line-height:1.35; overflow-wrap:anywhere; opacity:.85; }
+.hyf-music-list .hyf-list-platforms, .hyf-music-list .hyf-list-files { font-size:.92rem; overflow-wrap:anywhere; }
+.hyf-music-list .hyf-list-platforms a, .hyf-music-list .hyf-list-files a { white-space:normal; }
+@media(max-width:680px) {
+ .hyf-music-list .hyf-list-head { display:none; }
+ .hyf-music-list .hyf-list-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:.15rem .7rem; padding:.65rem .25rem; }
+ .hyf-music-list .hyf-list-title { grid-column:1/-1; }
+ .hyf-music-list .hyf-list-platforms::before { content:"Online: "; font-weight:bold; }
+ .hyf-music-list .hyf-list-files::before { content:"Files: "; font-weight:bold; }
+}
