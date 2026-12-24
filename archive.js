@@ -2207,7 +2207,7 @@ const johnCareer=profileCopy("John Hoang","https://www.linkedin.com/in/john-hoan
 const johnProduct=careerSource("Eduphoria — Aware assessment platform","Employer product description provides context for its K–12 software; no claim of individual authorship.","https://www.eduphoria.com/products/aware");
 const johnRlf=careerSource("RLF Society Events — team","Company team biography documents musical training, club residencies, tours and wedding work.","https://rlfsociety.com/team/");
 const johnWedding=careerSource("WeddingWire — RLF Society Events reviews","Company-level client reviews include named references to John's performance, DJ and lighting services; not all reviews concern John.","https://www.weddingwire.com/reviews/rlf-society-events-carrollton/5e799777f1a12d0c.html","fan");
-const omarCareer=profileCopy("Omar Espinola","","United Airlines career, University of Houston and MIAT training, FAA mechanic certification; exact LinkedIn URL not supplied.");
+const omarCareer=profileCopy("Omar Espinola","","Commercial aviation technology career, University of Houston and MIAT training, FAA mechanic certification; exact LinkedIn URL not supplied.");
 const luuCareer=profileCopy("Anthony Luu","https://www.linkedin.com/in/anthonyluu/","Consulting, M&A leadership, education, advisory board and professional publications.");
 const luuEmployer=careerSource("McKinsey — Anthony Luu executive biography","Employer identifies Luu's technology, media and telecommunications M&A expertise and examples of advisory engagements.","https://www.mckinsey.com/our-people/anthony-luu");
 const luuMna26=careerSource("McKinsey — Technology M&A: AI enters its industrial phase","February 2026 report; Luu identifies himself as coauthor in his professional profile.","https://www.mckinsey.com/capabilities/m-and-a/our-insights/technology-m-and-a-ai-enters-its-industrial-phase");
@@ -2238,8 +2238,8 @@ careerInsert("john","<h2>From the decks to technology and events</h2>",careerSec
 careerP("Hoang earned a BS in Computer Science and Engineering, magna cum laude, at the University of Texas at Arlington (1997–2002). His career began in application development at MLS Data Management (2002–2006), followed by developer positions at Countrywide (2006–2008) and Orthosynetics (2008–2009). Since January 2010 he has worked as a software engineer at Eduphoria, building software in the K–12 education sector, with experience in C#, .NET, SQL and web development.",johnCareer,johnProduct)+
 careerP("He is also co-owner, entertainment director and lighting design specialist at RLF Society Events. The company’s biography traces his piano and violin training, turntables from 1999, Dallas club residencies and touring in cities including Houston, Austin, New Orleans, Minneapolis, Kansas City and Atlanta. Since 2011 his focus has included hundreds of weddings. Named customer reviews describe his DJ, MC and lighting work.",johnRlf,johnWedding)+
 careerP("In a 2011 LinkedIn recommendation, fellow HYF alumnus Dr. Toan Tran praised Hoang’s knowledge, reliability and follow-through on collaborative projects.",johnCareer)));
-careerInsert("dj-taboo","<h2>Event history</h2>",careerSection("Beyond the decks: aviation maintenance",
-careerP("Espinola has worked at United Airlines since May 2016, initially as a ramp service agent and since May 2022 as an Aircraft Maintenance Technician at Houston Intercontinental (IAH). He describes routine and nonroutine heavy maintenance and overhaul work involving Boeing 737 and 757 aircraft.",omarCareer)+
+careerInsert("dj-taboo","<h2>Event history</h2>",careerSection("Beyond the decks: aviation technology",
+careerP("Espinola has worked in commercial aviation since 2016, moving from ramp service into aviation technology in 2022 as an FAA-certified aircraft maintenance technician. His experience includes routine and nonroutine heavy aircraft maintenance and overhaul, including Boeing 737 and 757 fleets.",omarCareer)+
 careerP("He earned a communications bachelor's degree from the University of Houston (1999–2004) and completed airframe and powerplant training at MIAT College of Technology (2018–2021), earning honor-roll recognition. His profile lists an FAA aircraft mechanic credential issued January 2022. His transition into aviation reflects a long-standing interest in machinery and mechanics alongside music.",omarCareer)));
 careerInsert("luu","<h2>Behind the scenes</h2>",careerSection("Corporate strategy, technology and M&A leadership",
 careerP("Luu has been a partner at McKinsey since 2017, co-leading global technology, media and telecommunications M&A within Strategy & Corporate Finance. His firm biography describes advisory engagements ranging from $50 million to more than $30 billion, including a $19 billion technology infrastructure separation, a $6.1 billion healthcare IT joint venture and a $2.3 billion marketing business sale. These are transaction sizes, not revenue personally generated.",luuEmployer,luuCareer)+
@@ -2258,7 +2258,7 @@ const careerCards=[
 ["Larry Le","Founder · Client Growth & Adoption Director · Voice of Customer · Marketing & AI Educator","Leads client growth and adoption at Evocalize; his professional career spans marketing leadership, mortgage education, digital automation and business coaching.",[larCareer]],
 ["Anthony Luu · DJ Prada G","McKinsey Partner · Global Technology, Media & Telecommunications M&A Co-leader · DJ","Advises on major corporate strategy and M&A transactions, serves on the McCombs MBA advisory board and contributes to published research on technology and dealmaking.",[luuCareer,luuEmployer,luuMna24]],
 ["John Hoang · DJ Dis B John","Software Engineer at Eduphoria · RLF Society Events Co-owner · DJ & Lighting Designer","Software engineer at Eduphoria since 2010 and co-owner of RLF Society Events, blending K–12 technology with live entertainment and lighting design.",[johnCareer,johnRlf]],
-["Omar Espinola · VJ Taboo","United Airlines Aircraft Maintenance Technician · DJ · VJ · Scratch Mentor","United Airlines aircraft maintenance technician since 2022, with FAA A&P training and a longstanding professional DJ and VJ career.",[omarCareer]],
+["Omar Espinola · VJ Taboo","Aviation Technology · DJ · VJ · Scratch Mentor","Aviation technology professional with FAA airframe and powerplant training, commercial aircraft maintenance experience and a longstanding DJ and VJ career.",[omarCareer]],
 ["Jonny Ngo · Jonny Angel","AZN Pride Artist · Early Internet Influencer · Photographer","His public creative work spans illustration, early internet culture and published photography.",[jonnyBio]]
 ];
 for(const [name,label,blurb,ids] of careerCards){
@@ -2292,6 +2292,9 @@ pages.alumni.html=()=>jamesApprovalCards().replace('<h2>James Wang · DJ GhostCh
 const jamesApprovalRow=legacyPeople.find(x=>x[0].startsWith("James Wang ·"));
 jamesApprovalRow[2]+=" Published with permission; Wang reviewed, verified and approved his profile in December 2026.";
 jamesApprovalRow[4].push(jamesApprovalId);
+
+const omarAviationTitle=pages["dj-taboo"].html;
+pages["dj-taboo"].html=()=>omarAviationTitle().replace('HYF DJ · VJ · Scratch mentor','Aviation Technology · HYF DJ · VJ · Scratch mentor');
 
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
