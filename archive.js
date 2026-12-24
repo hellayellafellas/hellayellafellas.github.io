@@ -2201,7 +2201,7 @@ const toanPhenix=careerSource("Phenix Salon Suites DFW","Business website; Tran'
 const jamesCareer=profileCopy("James Wang","","Career chronology, board service and education from the founder-supplied professional profile.");
 // Existing profile links already identify Wang; avoid publishing an inferred LinkedIn URL.
 sources.find(s=>s.id===jamesCareer).url="";
-const jamesFirm=careerSource("Crosstimbers Capital Group — team biography","Employer identifies Wang as managing director and describes investment experience, including more than $2 billion of equity investments on which he worked.","https://www.crosstimbers.com/team");
+const jamesFirm=careerSource("Crosstimbers Capital Group — team biography","Official employer biography, also supplied directly by Wang on December 24, 2026. It describes his investment committee leadership, CFO/CIO responsibilities at distributed energy and power companies, prior Ara Partners and First Reserve roles, firm-level assets under management of approximately $8 billion and $17 billion respectively, more than $2 billion in equity investments he helped execute at First Reserve, and concurrent UT Austin BBA and MPA degrees.","https://www.crosstimbers.com/team");
 const jamesFluitron=careerSource("Ara Partners — acquisition of Fluitron","October 2021 firm release quotes Wang on the hydrogen infrastructure acquisition.","https://www.prnewswire.com/news-releases/ara-partners-acquires-fluitron-to-build-global-platform-of-hydrogen-infrastructure-solutions-301394782.html","press");
 const johnCareer=profileCopy("John Hoang","https://www.linkedin.com/in/john-hoang-bb15796/","Software engineering, event production, education; 2011 public recommendation from Dr. Toan Tran.");
 const johnProduct=careerSource("Eduphoria — Aware assessment platform","Employer product description provides context for its K–12 software; no claim of individual authorship.","https://www.eduphoria.com/products/aware");
@@ -2227,12 +2227,12 @@ careerP("Dr. Tran is the owner and head optometrist of North Texas Eye Clinic, f
 careerP("He earned a BA in Biology at the University of Texas at Austin (1997–2002) and his Doctor of Optometry at Inter American University of Puerto Rico (2003–2008). His LinkedIn profile describes supervising fourth-year clinical students since 2010; the school's official faculty directory lists him as Affiliate Professor.",toanCareer,toanFaculty)+
 careerP("His entrepreneurial work includes operations partnership with Phenix Salon Suites DFW since 2019, previous ownership of Wink Eye Care in Little Elm (2013–2025), and an operations partnership in Anytime Fitness East Richardson (2017–2024). Earlier clinical work includes Vision Source Arlington (2008–2011). He continues to combine healthcare, entrepreneurship, coaching and his musical interests.",toanCareer,toanPhenix)));
 careerInsert("james","<h2>The music did not end</h2>",careerSection("Investment career and portfolio leadership",
-careerP("Crosstimbers identifies Wang’s investment experience as including more than $2 billion in equity investments across his career. This describes work on investment transactions, not personal assets or investment returns.",jamesFirm)+
+careerP("Wang’s current employer biography, which he also provided during his HYF profile review, details his investment leadership at major energy and infrastructure firms. At First Reserve, he helped execute equity investments totaling more than $2 billion. The $17 billion at First Reserve and $8 billion at Ara Partners are approximate firm-level assets under management reported by Crosstimbers, not assets personally managed by Wang.",jamesFirm)+
 careerList([
 "2006–2008: Investment banking analyst, Lehman Brothers.",
-"2008–2018: First Reserve, ultimately vice president; board service included Texas American Resources, Arsenal Resources and KrisEnergy.",
-"2018–2023: Ara Partners, first principal and then managing director; board roles included Priority Power, Centric Infrastructure, Fluitron and Blue Whale Materials. Ara’s 2021 acquisition announcement for Fluitron quotes Wang. "+external("https://www.prnewswire.com/news-releases/ara-partners-acquires-fluitron-to-build-global-platform-of-hydrogen-infrastructure-solutions-301394782.html","Read the acquisition announcement")+".",
-"2023–2026: Executive and investment roles across Virtual Pipeline Ventures, OneLNG, OnePower Solutions and Pierview Capital.",
+"2008–2018: First Reserve, an energy and infrastructure private equity firm (approximately $17 billion in firm assets under management, per his current employer biography), ultimately vice president. He helped execute over $2 billion in equity investments; board service included Texas American Resources, Arsenal Resources and KrisEnergy.",
+"2018–2023: Ara Partners, an industrial decarbonization private equity firm (approximately $8 billion in firm assets under management, per his current employer biography). As principal and later managing director, Wang oversaw investment assessment, execution and monitoring. Board roles included Priority Power, Centric Infrastructure, Fluitron and Blue Whale Materials. Ara’s 2021 acquisition announcement for Fluitron quotes Wang. "+external("https://www.prnewswire.com/news-releases/ara-partners-acquires-fluitron-to-build-global-platform-of-hydrogen-infrastructure-solutions-301394782.html","Read the acquisition announcement")+".",
+"2023–2026: CFO and CIO of OneLNG, OnePower and VP Ventures, leading accounting, investments and finance at the three distributed energy and power businesses. His professional record also includes Pierview Capital.",
 "August 2026–present: Managing director, Crosstimbers Capital Group."])+careerP("His professional profile also records passing the CPA examination in 2006 (not a claim of current licensure) and completing postgraduate study in generative AI for business applications in 2026.",jamesCareer,jamesFirm,jamesFluitron)));
 careerInsert("john","<h2>From the decks to technology and events</h2>",careerSection("Software engineering and creative entrepreneurship",
 careerP("Hoang earned a BS in Computer Science and Engineering, magna cum laude, at the University of Texas at Arlington (1997–2002). His career began in application development at MLS Data Management (2002–2006), followed by developer positions at Countrywide (2006–2008) and Orthosynetics (2008–2009). Since January 2010 he has worked as a software engineer at Eduphoria, building software in the K–12 education sector, with experience in C#, .NET, SQL and web development.",johnCareer,johnProduct)+
@@ -2254,7 +2254,7 @@ careerInsert("jonny","<h2>Artwork &amp; creative legacy</h2>",careerSection("Pho
 careerP("Ngo’s own portfolio describes a lifelong interest in drawing, digital art and photography. He lists features in People, Glamour, Dallas Morning News, NBC 5, D Weddings and other media. Separately documented work includes PaperCity’s 2024 Partners Card feature and wedding photography credited by venues and event collaborators, as shown in the portfolio links below. His public creative achievements are the focus of this profile.",jonnyBio)));
 const careerCards=[
 ["Dr. Toan Tran · DJ Super T","North Texas Eye Clinic owner and head optometrist · UNT clinical eye care · Affiliate Professor · Entrepreneur · DJ","Owner and head optometrist at North Texas Eye Clinic on the UNT campus; clinical educator and entrepreneur with experience across healthcare, fitness and salon operations.",[toanCareer,toanClinic,toanFaculty]],
-["James Wang · DJ GhostChild","Managing Director at Crosstimbers Capital Group · Private Equity · Former CFO · DJ","Nearly two decades in private equity and investment leadership, including more than $2 billion in equity investment experience, according to his employer.",[jamesCareer,jamesFirm]],
+["James Wang · DJ GhostChild","Managing Director at Crosstimbers Capital Group · Private Equity · Former CFO · DJ","His employer describes nearly two decades in private equity and investment leadership, including a decade at First Reserve ($17 billion in firm AUM), where he helped execute more than $2 billion in equity investments, and leadership at Ara Partners ($8 billion in firm AUM).",[jamesCareer,jamesFirm]],
 ["Larry Le","Founder · Client Growth & Adoption Director · Voice of Customer · Marketing & AI Educator","Leads client growth and adoption at Evocalize; his professional career spans marketing leadership, mortgage education, digital automation and business coaching.",[larCareer]],
 ["Anthony Luu · DJ Prada G","McKinsey Partner · Global Technology, Media & Telecommunications M&A Co-leader · DJ","Advises on major corporate strategy and M&A transactions, serves on the McCombs MBA advisory board and contributes to published research on technology and dealmaking.",[luuCareer,luuEmployer,luuMna24]],
 ["John Hoang · DJ Dis B John","Software Engineer at Eduphoria · RLF Society Events Co-owner · DJ & Lighting Designer","Software engineer at Eduphoria since 2010 and co-owner of RLF Society Events, blending K–12 technology with live entertainment and lighting design.",[johnCareer,johnRlf]],
@@ -2314,6 +2314,29 @@ for(const [key,page] of Object.entries(pages)){
   return content;
  };
 }
+
+// December 24 founder-led prelaunch review: four confirmed approvals; the other profiles remain available for review.
+const omarApprovalId=hallSource("Omar Espinola — distinguished alumni profile approval","Larry Le confirmed on December 24, 2026 that Espinola approved his Distinguished Alumni profile. This is founder-relayed approval; private correspondence is not reproduced.","","December 24, 2026","recollection");
+sources.find(s=>s.id===omarApprovalId).type="primary";
+const omarApprovalBody=pages["dj-taboo"].html;
+pages["dj-taboo"].html=()=>omarApprovalBody().replace('<div class="article-body hof-profile">','<div class="article-body hof-profile"><p class="note"><strong>Published with permission.</strong> Omar Espinola approved his Distinguished Alumni profile on December 24, 2026. '+cite(omarApprovalId)+'</p>');
+const larryApprovalBody=pages.larry.html;
+pages.larry.html=()=>larryApprovalBody().replace('<div class="article-body">','<div class="article-body"><p class="note"><strong>Published with permission.</strong> Founder Larry Le approved his profile for publication.</p>');
+const omarApprovalRow=legacyPeople.find(x=>x[0]==="Omar Espinola · VJ Taboo");
+omarApprovalRow[2]+=" Published with permission.";omarApprovalRow[4].push(omarApprovalId);
+const founderApprovalRow=legacyPeople.find(x=>x[0]==="Larry Le");founderApprovalRow[2]+=" Published with the founder’s approval.";
+const featuredOrder=["Dr. Toan Tran","Jonny Ngo","James Wang","Larry Le","Omar Espinola","Jeff Chen","Anthony Luu","John Hoang"];
+const orderIndex=name=>{const i=featuredOrder.findIndex(x=>name.startsWith(x));return i<0?featuredOrder.length:i;};
+legacyPeople.sort((a,b)=>orderIndex(a[0])-orderIndex(b[0]));
+const featuredBeforeOrder=pages.alumni.html;
+pages.alumni.html=()=>featuredBeforeOrder()
+ .replace('<h2>Omar Espinola · VJ Taboo</h2>','<h2>Omar Espinola · VJ Taboo</h2><p class="small-copy"><strong>Published with permission.</strong> '+cite(omarApprovalId)+'</p>')
+ .replace('<h2>Larry Le</h2>','<h2>Larry Le</h2><p class="small-copy"><strong>Published with permission.</strong></p>')
+ .replace(/(<div class="featured-alumni">)((?:<article class="alumni-feature">[\s\S]*?<\/article>)+)(<\/div>)/,(all,open,body,close)=>{
+  const cards=[...body.matchAll(/<article class="alumni-feature">[\s\S]*?<\/article>/g)].map(m=>m[0]);
+  if(cards.length!==8)throw Error("Featured alumni count changed");
+  return open+cards.sort((a,b)=>orderIndex(a.match(/<h2>(.*?)<\/h2>/)[1])-orderIndex(b.match(/<h2>(.*?)<\/h2>/)[1])).join("")+close;
+ });
 
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
