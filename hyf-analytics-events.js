@@ -9,6 +9,8 @@
   const validRoute = x => typeof pages !== 'undefined' && Object.prototype.hasOwnProperty.call(pages,x);
   const publicRoute = () => {
     const route = (location.hash.slice(1).split('/')[0] || document.documentElement.dataset.initialRoute || 'home');
+    if (route === 'events' || (route === 'history' && /^#history\/(?:event-|year-)/.test(location.hash)) || /^(event-timeline|flyer-gallery|featured-events)$/.test(route)) return 'flyers';
+    if (/^(original-mission|individual-philosophy|intentional-networking|principles|lasting-legacy)$/.test(route)) return 'philosophy';
     return route === 'search' || validRoute(route) ? route : 'home';
   };
   const bounded = s => String(s || '').slice(0, 96);

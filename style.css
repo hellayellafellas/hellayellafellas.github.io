@@ -315,3 +315,11 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 .guest-message{white-space:pre-wrap}
 .guest-entry{scroll-margin-top:5rem}
 .zoom-link{font-weight:600;text-decoration:underline}
+
+/* December 23 editorial refinement */
+.philosophy-chapter{margin:35px 0;padding-top:9px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--head) + 20px)}
+.original-mission.mission-full .mission-transcript{font:normal 400 18px/1.65 var(--serif);max-width:760px;margin-bottom:18px;color:#171717}
+.original-mission.mission-full .gallery{margin-top:20px}.original-mission.mission-full .artifact .zoom{width:100%;max-width:100%;}.original-mission.mission-full .artifact img{width:100%;max-width:100%;height:auto;object-fit:contain}
+#event-timeline,#flyer-gallery,#featured-events{scroll-margin-top:calc(var(--head) + 20px);margin:30px 0;padding-top:8px;border-top:1px solid var(--line)}
+
+#jeff-notable,#jeff-breaksgiving,#jeff-full-archive,#jeff-professional{scroll-margin-top:calc(var(--head) + 24px)}
