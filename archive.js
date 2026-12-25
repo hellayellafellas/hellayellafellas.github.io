@@ -2445,11 +2445,15 @@ const oldMusicListLink=pages.downloads.html;
 pages.downloads.html=()=>oldMusicListLink().replace('<div class="music-hub-intro"><div class="actions">','<div class="music-hub-intro"><div class="actions"><a class="button" href="/music/list/">List view — all music</a>');
 
 // Founder-supplied wedding photograph shared by the DJ Hall of Fame and music hub.
-const weddingDJsPhoto="<figure class=\"hyf-wedding-djs\" style=\"margin:0 0 1.5rem;max-width:960px\"><img src=\"/assets/hyf-djs-at-larry-le-wedding.jpg\" width=\"960\" height=\"640\" alt=\"Seven friends in formal attire behind DJ turntables and a mixer at Larry Le’s wedding\" style=\"display:block;width:100%;height:auto;border-radius:8px\"><figcaption style=\"padding:.8rem 0 0\"><strong>HYF DJs together at Larry Le’s wedding</strong><br>Anthony Luu (DJ Prada G), Nam Ngo (DJ Filet MigNam), DJ Stevie So Fly, Paul Cajita (DJ Single), Larry Le (DJ Unemployed), Toan Tran (DJ Super T), and Felix Nguyen (DJ Phat Cat). <span class=\"small-copy\">Photo and identifications provided by Larry Le.</span></figcaption></figure>";
+const weddingDJsPhoto="<figure class=\"hyf-wedding-djs\" style=\"margin:0 0 1.5rem;max-width:960px\"><img src=\"/assets/hyf-djs-at-larry-le-wedding.jpg\" width=\"960\" height=\"640\" alt=\"Seven friends in formal attire behind DJ turntables and a mixer at Larry Le’s wedding\" style=\"display:block;width:100%;height:auto;border-radius:8px\"><figcaption style=\"padding:.8rem 0 0\"><strong>HYF DJs together at Larry Le’s wedding</strong><br>Anthony Luu (DJ Prada G), Nam Ngo (DJ Filet MigNam), Stevie Nguyen (DJ Stevie So Fly), Paul Cajita (DJ Single), Larry Le (DJ Unemployed), Toan Tran (DJ Super T), and Felix Nguyen (DJ Phat Cat). <span class=\"small-copy\">Photo and identifications provided by Larry Le.</span></figcaption></figure>";
 for(const route of ["artists","downloads"]){
   const original=pages[route].html;
   pages[route].html=()=>original().replace('<div class="article-body">','<div class="article-body">'+weddingDJsPhoto);
 }
+
+// Founder provided Stevie Nguyen's Facebook profile URL.
+const stevieFacebookBefore=pages["dj-steviesofly"].html;
+pages["dj-steviesofly"].html=()=>stevieFacebookBefore().replace("<div class=\"profile-links\"></div><p class=\"small-copy\">No additional verified artist-controlled social account is currently linked. Suggest one below.</p>","<div class=\"profile-links\"><a href=\"https://www.facebook.com/steviesofly\" target=\"_blank\" rel=\"noopener noreferrer\">Facebook (founder-supplied)</a></div>");
 
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
