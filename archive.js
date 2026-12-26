@@ -1973,7 +1973,7 @@ pages.history.html=()=>{
 delete pages.events;
 const priorHomeArchive=pages.home.html;
 pages.home.html=()=>priorHomeArchive().replace('<h3>Events &amp; flyers</h3><p>The visual record of club nights, concert promotions and event designs.</p>','<h3>Events &amp; Flyer Archive</h3><p>Party dates, DJ lineups, original promotional artwork and historical evidence, together in one place.</p>');
-const hyfLocalAnchor=/^#(?:hyf-guestbook|guest-[a-zA-Z0-9_-]+|event-timeline|flyer-gallery|featured-events|original-mission|individual-philosophy|intentional-networking|principles|lasting-legacy|jeff-notable|jeff-breaksgiving|jeff-full-archive|jeff-professional)$/;
+const hyfLocalAnchor=/^#(?:hyf-guestbook|guest-[a-zA-Z0-9_-]+|event-timeline|flyer-gallery|featured-events|original-mission|individual-philosophy|intentional-networking|principles|lasting-legacy|jeff-notable|jeff-breaksgiving|jeff-full-archive|jeff-professional|larry-speaking|larry-community|larry-career|larry-hyf|speaking-history)$/;
 
 // Approved December 23 editorial batch: dated original artifacts, concise philosophy and community credits.
 const archivedMissionCapture="https://web.archive.org/web/19981111190324id_/http://hyf.com:80/";
