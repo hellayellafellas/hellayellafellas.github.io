@@ -1,7 +1,7 @@
 /* HYF archive measurement: approved public catalog labels only, opt-in only. */
 (function () {
   'use strict';
-  if (window.hyfEventsInstalled || location.hostname !== 'hellayellafellas.github.io') return;
+  if (window.hyfEventsInstalled || !['hellayellafellas.github.io','hellayellafellas.com','www.hellayellafellas.com'].includes(location.hostname)) return;
   window.hyfEventsInstalled = true;
   const optedIn = () => {try {return localStorage.getItem('hyf-analytics-v1') === 'allow';} catch (_) {return false;}};
   const normalized = v => String(v || '').toLowerCase().normalize('NFKC').replace(/[^a-z0-9]/g, '');
