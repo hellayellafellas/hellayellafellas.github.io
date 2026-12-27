@@ -342,3 +342,9 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
  .hyf-music-list .hyf-list-platforms::before { content:"Online: "; font-weight:bold; }
  .hyf-music-list .hyf-list-files::before { content:"Files: "; font-weight:bold; }
 }
+
+/* Compact, grouped archive navigation: the HYF story comes first. */
+.sidebar .nav-label.second{margin-top:20px}
+.sidebar .nav-label{padding-bottom:6px}
+@media(min-width:901px){.sidebar .nav-link{padding:7px 11px;line-height:1.35}}
+@media(max-width:900px){.sidebar .nav-link{min-height:44px;box-sizing:border-box;display:flex;align-items:center}}
