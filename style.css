@@ -348,3 +348,12 @@ footer{border-top:1px solid #dedede;margin-top:44px}footer strong{font-size:13px
 .sidebar .nav-label{padding-bottom:6px}
 @media(min-width:901px){.sidebar .nav-link{padding:7px 11px;line-height:1.35}}
 @media(max-width:900px){.sidebar .nav-link{min-height:44px;box-sizing:border-box;display:flex;align-items:center}}
+
+/* Distinguish historical HYF affiliations from professional accomplishments. */
+.alumni-feature .hyf-affiliation,.legacy-person .hyf-affiliation{font-weight:700;color:#a11a21;font-size:13px;margin:.2rem 0 .5rem;}
+.alumni-feature .alumni-permission,.legacy-person .alumni-permission{margin:.25rem 0 .65rem;font-size:.85rem;}
+/* Keep listener memories full width; the recovered release media is grouped together. */
+.featured.enlightened-release{display:block;}
+.enlightened-release .zoom{display:block;width:100%;max-width:200px;}
+.enlightened-release .zoom img{display:block;width:100%;height:auto;object-fit:contain;}
+.hyf-music-listeners{width:100%;min-width:0;margin:1.5rem 0;}

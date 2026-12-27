@@ -2696,6 +2696,97 @@ const andyDirectory='<article class="legacy-person"><div class="legacy-person-he
 {const old=pages.alumni.html;pages.alumni.description=pages.alumni.description.replace("and HaLam Le-Tran.","HaLam Le-Tran and Andy Dong.");pages.alumni.html=()=>old().replace('</div><p class="small-copy">Featured biographies',andyFeatured+'</div><p class="small-copy">Featured biographies');}
 {const old=pages.legacy.html;pages.legacy.html=()=>old().replace('<div class="legacy-grid">','<div class="legacy-grid">'+andyDirectory);}
 
+// December 27 editorial batch: approved historical and layout refinements.
+(function(){
+const change=(s,from,to)=>{if(s.split(from).length!==2)throw Error("Editorial anchor mismatch: "+from.slice(0,140));return s.replace(from,to)};
+const patch=(key,fun)=>{const old=pages[key].html;pages[key].html=()=>fun(old());};
+const affiliation=label=>'<p class="hyf-affiliation">'+label+'</p>';
+sources.push(
+{id:"s1090",type:"recollection",scope:"recollection",date:"December 27, 2026",name:"Larry Le — HYF chapter leadership and member contributions",detail:"The founder identifies Dr. Toan Tran as Austin chapter president, Anthony Luu as Dallas chapter president, and HaLam Le-Tran as Houston co-president alongside Anh Duong during the early expansion. He identifies Andy Dong’s later contribution with HYF Athletics. Exact leadership dates remain to be documented. Larry supplies HaLam’s M.Ed. designation; institution and degree date remain to be confirmed."},
+{id:"s1091",type:"recollection",scope:"recollection",date:"December 27, 2026",name:"Larry Le — family legacy, education and the continuing HYF network",detail:"The founder remembers HYF as academically ambitious young people who partied, whose education and careers subsequently competed for their time. He describes family legacy membership as a foundation for the Houston chapter and the adult Honey Badgers team as a later example of connections continuing without his direct involvement. This is the founder’s retrospective interpretation, not a finding of causation."},
+{id:"s1092",type:"recollection",scope:"recollection",date:"December 27, 2026",name:"Larry Le — approximate dating of the original HYF mission",detail:"The founder estimates writing the mission statement around 1997–1998, when freshman college coursework introduced him to mission statements. The November 11, 1998 archived HYF.com homepage establishes that the statement existed by then, not its exact composition date."}
+);
+const cards={
+"Dr. Toan Tran · DJ Super T":"HYF Austin President",
+"Anthony Luu · DJ Prada G":"HYF Dallas President",
+"HaLam Le-Tran, M.Ed.":"HYF Houston Co-President",
+"Andy Dong":"HYF Athletics",
+"Jonny Ngo · Jonny Angel":"HYF Flyer Designer"
+};
+const approvals={"Dr. Toan Tran · DJ Super T":"s857","James Wang · DJ GhostChild":"s950","Larry Le":"","Omar Espinola · VJ Taboo":"s951","HaLam Le-Tran, M.Ed.":"s1080","Andy Dong":"s1088"};
+const permissionCard=name=>Object.prototype.hasOwnProperty.call(approvals,name)?'<p class="small-copy alumni-permission"><strong>Published with permission.</strong>'+ (approvals[name]?' '+cite(approvals[name]):'')+'</p>':'';
+patch("alumni",s=>s.replaceAll("HaLam Le-Tran (Ni)","HaLam Le-Tran, M.Ed.").replaceAll("Certified Epic Hospital Billing Claims Analyst · City of Hope · HYF Houston","Certified Epic Hospital Billing Claims Analyst · City of Hope").replace(/<article class="alumni-feature"[^>]*>[\s\S]*?<\/article>/g,card=>{
+const name=card.match(/<h2>(.*?)<\/h2>/)?.[1];if(!name)return card;
+card=card.replace(/<p class="small-copy"><strong>Published with permission\.<\/strong>[\s\S]*?<\/p>/g,"");
+return card.replace("</h2>","</h2>"+(cards[name]?affiliation(cards[name]):"")+permissionCard(name))
+}));
+patch("legacy",s=>s.replaceAll("HaLam Le-Tran (Ni)","HaLam Le-Tran, M.Ed.").replaceAll("Certified Epic Hospital Billing Claims Analyst · City of Hope · HYF Houston","Certified Epic Hospital Billing Claims Analyst · City of Hope").replace("<p class=\"legacy-role\">Founder · Client Growth","<p class=\"legacy-role\">HYF Founder · Client Growth").replace(/<article class="legacy-person"[^>]*>[\s\S]*?<\/article>/g,card=>{
+const name=card.match(/<h3><a [^>]+>(.*?)<\/a><\/h3>/)?.[1];if(!name)return card;
+const label=cards[name];return card.replace(/(<p class="legacy-role">[\s\S]*?<\/p>)/,"$1"+(label?affiliation(label):"")+permissionCard(name))
+}));
+patch("toan",s=>{
+s=change(s,'<div class="kicker">HYF · Event production &amp; music</div>', '<div class="kicker">HYF Austin President · DJ Super T</div>');
+s=change(s,"Tran helped organize HYF events, managed relationships with paid DJs and pursued his own passion for music as DJ Super T.","According to founder Larry Le, Tran served as HYF Austin President. He helped organize HYF events, managed relationships with paid DJs and pursued his own passion for music as DJ Super T. "+cite("s1090"));
+return s;
+});
+patch("luu",s=>{
+s=change(s,'<div class="kicker">HYF · Founding circle and music</div>', '<div class="kicker">HYF Dallas President · DJ Prada G</div>');
+return change(s,"His own SoundCloud biography identifies him as an original HYF DJ and describes his role in Asian import-tuner and breakbeat culture.","According to founder Larry Le, Luu served as HYF Dallas President. "+cite("s1090")+" His own SoundCloud biography identifies him as an original HYF DJ and describes his role in Asian import-tuner and breakbeat culture.")
+});
+patch("jonny",s=>change(s,'<div class="kicker">Creative generation · HYF</div>','<div class="kicker">HYF Flyer Designer · Jonny Angel</div>'));
+patch("larry",s=>change(s,'<div class="kicker">Founding generation · 1996</div>','<div class="kicker">HYF Founder · 1996</div>'));
+pages.ni.title="HaLam Le-Tran, M.Ed.";
+patch("ni",s=>{
+s=s.replaceAll("HaLam Le-Tran (Ni)","HaLam Le-Tran, M.Ed.").replace("<h2>HaLam Le-Tran</h2>",'<div class="kicker">HYF Houston Co-President</div><h2>HaLam Le-Tran, M.Ed.</h2>');
+const old='<p class="small-copy"><strong>Published with permission.</strong> '+cite("s1080")+'</p>';
+s=change(s,old,"");
+s=change(s,'<div class="article-body"><p><a href="/alumni/">','<div class="article-body"><p class="note"><strong>Published with permission.</strong> HaLam Le-Tran authorized publication on December 27, 2026; her profile is available for review and corrections. '+cite("s1080")+'</p><p><a href="/alumni/">');
+s=change(s,'In 2019, the <em>Houston Chronicle</em> identified her as one of Westwood Elementary’s campus spelling bee coordinators. That districtwide competition brought together 46 students from 25 schools. '+cite("s1076")+'</p>','In 2019, the <em>Houston Chronicle</em> identified her as one of Westwood Elementary’s campus spelling bee coordinators. That districtwide competition brought together 46 students from 25 schools. '+cite("s1076")+'</p><p><a class="button secondary" href="https://www.chron.com/neighborhood/memorial/schools/article/Fourth-grader-wins-Spring-Branch-ISD-spelling-bee-13697423.php" target="_blank" rel="noopener noreferrer">Read the Houston Chronicle article ↗</a></p>');
+s=change(s,'<h2>The HYF connection</h2><p>HYF’s alumni are distinguished not only by corporate or musical achievements, but by their contributions to their communities. HaLam’s journey illustrates the importance of empowering others through education and leadership.</p>','<h2>Leading the Houston chapter</h2><p>During HYF’s early expansion into Houston, HaLam took on the role of Houston Co-President alongside Anh Duong, according to founder Larry Le. The chapter’s initial circle was rooted in family and trusted local friends. Her leadership enabled Larry to coordinate Houston activities while entrusting the local chapter to people who knew its community. This was a practical example of HYF’s delegated leadership and trust-based expansion. '+cite("s1090","s1091")+'</p><p>HaLam’s later career in education and instructional leadership reflects the same commitment to helping others develop. HYF’s distinguished alumni are recognized not only for their professional accomplishments but also for their contributions to their communities.</p>');
+return s;
+});
+patch("andy",s=>change(s,'<h2>Andy Dong</h2><p>Certified Epic Hospital Billing Claims Analyst · City of Hope · HYF Houston</p>','<div class="kicker">HYF Athletics</div><h2>Andy Dong</h2><p>Certified Epic Hospital Billing Claims Analyst · City of Hope</p>'));
+patch("explained",s=>{
+s=change(s,"Most people think that means going out, meeting new people and making as many friends as possible, hoping those connections will eventually pay off.","Most people think that means going out, meeting new people and making as many friends as possible, hoping those connections will eventually pay off. You start as strangers and have to spend time getting to know each other before you know whom you can trust.");
+return change(s,"Normally, we meet our friends' friends and family by chance. HYF made that process intentional.","Normally, we meet our friends' friends and family by chance. HYF made that process intentional. Instead of starting over with a stranger, you start with someone your friend already knows and trusts. Your friend is putting their own reputation behind that introduction. You still get to know the person yourself, but you don’t have to start from zero. That is how a trusted network can grow much faster.");
+});
+patch("philosophy",s=>{
+s=change(s,"Verbatim mission statement, provided by the founder and visible in the archived homepage.","Verbatim mission statement, provided by the founder and visible in the archived homepage. Larry estimates he wrote it around 1997–1998, when his freshman college coursework introduced him to mission statements. The surviving November 11, 1998 snapshot confirms it existed by then, not the exact date of composition. "+cite("s1092"));
+s=change(s,"The collective provides support; the individual decides what to do with it.</p>","The collective provides support; the individual decides what to do with it.</p><p>Larry remembers the original HYF members as “nerds who partied”: students who were ambitious academically, creatively and professionally. Their ambition was part of what made HYF possible, but their studies and developing careers eventually competed with the time needed to run events and the organization. In his retrospective view, the very people responsible for building HYF had futures that pulled them in different directions. College was a “dream killer” in that cheeky sense, not because the members failed, but because they grew into other dreams. "+cite("s1091")+"</p>");
+s=change(s,"An explicit objection from the related member (an anti-vouch) was an exception. "+cite("s858")+"</p>","An explicit objection from the related member (an anti-vouch) was an exception. "+cite("s858")+"</p><h3>Family legacy in action: HYF Houston</h3><p>The founder recalls that relatives and local friends formed much of Houston’s initial circle, with <a href=\"/alumni/halam-le-tran/\">HaLam Le-Tran</a> and Anh Duong coordinating the chapter as co-presidents. The legacy provision gave younger relatives an existing circle, while local leadership let them build relationships in their own city. "+cite("s1090","s1091")+"</p>");
+s=change(s,'<h2>5. Build relationships before you need them</h2>','<h2>5. Build relationships before you need them</h2><h3>HYF life in motion</h3><p>Andy Dong entered HYF through his family connection to Larry and grew up with older HYF friends. Years later, he joined Toan Tran’s Honey Badgers football team on his own initiative, bringing his varsity football experience to a group that celebrated an undefeated Plano championship in 2013. HYF members and their families came out to support the team. The founder had made the original connection, but the relationships continued independently of him. The benefit ran both ways: Andy gained friends and Toan gained a teammate. <a href="/alumni/andy-dong/">Read Andy’s story and see the original photos.</a> '+cite("s1086","s1087","s1089","s1091")+'</p>');
+return s;
+});
+patch("history",s=>{
+s=change(s,'<article class="timeline-item"><div class="timeline-date">2020–2026</div>','<article class="timeline-item"><div class="timeline-date">2013</div><div><span class="tag primary">Primary artifact / participant record</span><h3>HYF Athletics: the Honey Badgers</h3><p>HYF relationships continued beyond event promotion. Larry’s February 27, 2013 post documents families supporting the Honey Badgers, and the October 29 championship post celebrates the undefeated Plano men’s 8v8 team, including Andy Dong. <a href="/alumni/andy-dong/">Explore Andy’s story and photos.</a> '+cite("s1086","s1089","s1091")+'</p></div></article><article class="timeline-item"><div class="timeline-date">2020–2026</div>');
+s=change(s,'<h2>A broader cultural context</h2>','<h2>Beyond the party years</h2><p>According to the founder, HYF expanded through Austin, Houston and Dallas chapter leadership, including Dr. Toan Tran in Austin, Anthony Luu in Dallas, and HaLam Le-Tran and Anh Duong in Houston. Extended family membership helped build the Houston circle, while friends’ interests and relationships crossed chapter boundaries. '+cite("s1090","s1091")+'</p><p>Larry describes HYF’s original members as academically ambitious “nerds who partied.” As their education and careers demanded more of their time, the formal event-promoting group evolved. He sees the subsequent adult friendships, sports teams and professional connections as a continuation of the same network. That is his retrospective interpretation, rather than a single proven cause of HYF’s eventual dissolution. '+cite("s1091")+' <a href="/philosophy/">Explore what HYF meant.</a></p><h2>A broader cultural context</h2>');
+return s;
+});
+patch("downloads",s=>{
+const start='<article class="featured music-cd-feature" data-music-context><button class="zoom" data-image="assets/original-flyer-32.jpg" data-label="Enlightened release-party flyer"><img src="assets/original-flyer-32.jpg" loading="lazy" alt="Enlightened CD release-party flyer"></button><div>';
+const a=s.indexOf(start),b=s.indexOf('</section><h2 id="enlightened-artwork">',a);
+if(a<0||b<0)throw Error("Enlightened/listener section anchor not found");
+const listener=s.slice(a+start.length,b+10).replace('<section class="section">','<section class="section hyf-music-listeners" data-music-context>');
+const release='<article class="featured music-cd-feature enlightened-release" data-music-context><div>';
+s=s.slice(0,a)+listener+release+s.slice(b+10);
+const marker='</div><p class="small-copy">These are the original archived thumbnail files.';
+const flyer='<figure style="margin:0;max-width:200px;flex:0 1 200px"><button class="zoom" type="button" data-image="assets/original-flyer-32.jpg" data-label="Enlightened release-party flyer"><img src="assets/original-flyer-32.jpg" loading="lazy" alt="Enlightened CD release-party flyer"></button><figcaption class="small-copy">Release-party flyer '+cite("s348")+'</figcaption></figure>';
+return change(s,marker,flyer+marker);
+});
+patch("updates",s=>{
+s=change(s,"Forty-four curated public listener recollections now document","Sixty-five curated listener recollections, including 44 newly added public YouTube comments, now document");
+return change(s,'<div class="article-body"><section class="note">','<div class="article-body"><section class="note"><p class="kicker"><time datetime="2026-12-27">December 27, 2026</time> · One day into our fourth decade</p><h2>Distinguished Alumni, the HYF family and a cleaner wiki</h2><p>New alumni features honor HaLam Le-Tran, M.Ed., and Andy Dong. Their stories highlight the Houston chapter, HYF Athletics and family connections that continued into adulthood. The navigation now puts HYF’s music, DJs, events, people and memories first, with cultural context and reference material organized separately. We also refined the fifth-grade explanation of trust and expanded the history and philosophy.</p><div class="actions"><a class="button" href="/alumni/">Distinguished Alumni</a> <a class="button secondary" href="/alumni/andy-dong/">HYF Athletics</a> <a class="button secondary" href="/alumni/halam-le-tran/">HYF Houston</a> <a class="button secondary" href="/what-is-hyf/">What is HYF?</a></div></section><section class="note">')
+});
+})();
+
+
+// Classify newly catalogued artifacts and listener recollections consistently in the public record.
+for(const source of sources){if(!source.scope){if(source.type==="fan")source.scope="recollection";else if(source.type==="primary")source.scope="artifact";}}
+const supportingProfileIds=new Set(["s1074","s1075","s1076","s1077","s1078","s1081","s1082","s1083","s1084","s1085"]);
+for(const source of sources){if(supportingProfileIds.has(source.id))source.scope="context";if(["s1079","s1087"].includes(source.id))source.scope="recollection";if(["s1086","s1089"].includes(source.id))source.scope="artifact";if(["s1080","s1088"].includes(source.id))source.scope="reference";}
+scopeTitles.reference="Supporting editorial record";
+{const original=pages.mentions.html;pages.mentions.html=()=>original().replace("The index includes the currently catalogued material, not every mention that ever existed.","The index includes the currently catalogued material, not every mention that ever existed. Listener memories are categorized as recollections; the full curated collection is available in <a href=\"/voices/\">Voices of HYF</a>.");}
+
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
