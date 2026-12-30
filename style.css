@@ -420,3 +420,49 @@ a.hyf-ext:not(.external)::after{content:" ↗";font-size:.85em}
 #view .hyf-reviewed-home .hero figcaption{color:#ccc}
 #view .hyf-reviewed-home .hero a.hero-secondary{color:#f0c5c7}
 @media(max-width:970px){#view .hyf-reviewed-home .hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Nam's approved site-wide design standard: preserve working controls, simplify reference links. */
+#view .hyf-profile-layout a.button,
+#view .hyf-alumni-layout .alumni-feature a.button,
+#view a.hyf-tertiary-link,
+#view .listening-row a.file-download,
+#view .unified-actions a.button,
+#view .directory-card a.button,
+#view .legacy-person a.button {
+  display:inline-block;
+  background:transparent!important;
+  color:#a61c22!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:3px 0!important;
+  min-height:0!important;
+  line-height:1.45;
+  font-size:14px;
+  font-weight:650;
+  text-decoration:none;
+  white-space:normal;
+}
+#view a.hyf-tertiary-link:hover,
+#view .hyf-profile-layout a.button:hover,
+#view .listening-row a.file-download:hover,
+#view .directory-card a.button:hover {text-decoration:underline!important}
+#view.hyf-design-v2 .article-body {overflow-wrap:break-word}
+#view .hyf-profile-layout .profile-header{margin:18px 0;align-items:center}
+#view .hyf-profile-layout .profile-header p{line-height:1.55}
+#view .hyf-profile-layout .profile-links,
+#view .hyf-profile-layout .actions,
+#view .hyf-alumni-layout .actions {gap:8px 18px;flex-wrap:wrap}
+#view .article-body > p, #view .hyf-profile-layout > p {max-width:780px}
+#view .hyf-profile-layout .career-record-table{max-width:100%;overflow:auto}
+#view .hyf-profile-layout figure{max-width:100%}
+#view .hyf-profile-layout .approval-citations:empty{display:none}
+#view .hyf-reviewed-home .hero h1 strong,
+#view .hyf-reviewed-home .hero .kicker,
+#view .hyf-reviewed-home .hero a.hero-secondary,
+#view .hyf-reviewed-home .hero figcaption a {color:#ef4444}
+@media(max-width:730px){
+  #view .hyf-profile-layout .profile-header{gap:14px}
+  #view .hyf-profile-layout .profile-links,#view .hyf-profile-layout .actions,#view .hyf-alumni-layout .actions{gap:10px 15px}
+  #view a.hyf-tertiary-link,#view .hyf-profile-layout a.button,#view .directory-card a.button{padding:7px 0!important}
+}

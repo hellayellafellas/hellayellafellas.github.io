@@ -2996,13 +2996,27 @@ function render(){
     if(current==="musicfiles"||current==="collaboratormusic"||current==="collaboratorfiles"){const group=view.querySelector("[data-index-group]");if(group)group.value=current==="musicfiles"?"files":current==="collaboratorfiles"?"scenefiles":"scene";filterIndex();}if((current==="downloads"||current==="musicfiles"||current==="collaboratormusic"||current==="collaboratorfiles")&&sub){try{view.querySelector("[data-index-search]").value=decodeURIComponent(sub);filterIndex();}catch{}}
   }
 
-  view.querySelectorAll(".actions").forEach(group=>{
-   const links=[...group.querySelectorAll("a.button")];
-   let first=true;for(const a of links){if(a.classList.contains("secondary"))continue;if(first){first=false;continue;}a.classList.add("secondary");}
-  });
+  // Shared design system: primary actions are intentional; optional reference links are tertiary.
+  const profile=view.querySelector(".hyf-profile-layout"), name=view.querySelector("h1")?.textContent?.trim();
+  if(profile&&name){
+    for(const h of profile.querySelectorAll(".profile-header h2")){
+      const repeated=h.textContent.trim();
+      if(repeated&&(name===repeated||name.startsWith(repeated+" · ")))h.remove();
+    }
+  }
+  const primaryBySection=new Set();
+  for(const a of view.querySelectorAll("a.button")){
+    const optional=profile||a.closest(".alumni-feature,.legacy-person,.directory-card,.listening-row,.unified-record,.unified-actions,.profile-links,.update-log,.hof-profile")||a.classList.contains("file-download");
+    if(optional){a.classList.add("hyf-tertiary-link");continue;}
+    const section=a.closest("section, article, .note, .featured, .article-body, .hero")||view;
+    if(a.classList.contains("secondary"))continue;
+    if(primaryBySection.has(section)){a.classList.add("hyf-tertiary-link");continue;}
+    primaryBySection.add(section);
+  }
   view.querySelectorAll("a[href^='https://'],a[href^='http://']").forEach(a=>{
    try{if(new URL(a.href,location.href).origin!==location.origin&&!a.classList.contains("cite")&&!a.querySelector("img")&&!/[↗↓]/.test(a.textContent)&&a.textContent.trim())a.classList.add("hyf-ext");}catch{}
   });
+  view.classList.add("hyf-design-v2");
   const guestSection=document.getElementById("hyf-guestbook");if(guestSection)guestSection.outerHTML=guestPanel(current==="guestbook");
   const pageTitle=current==="home"?"HYF.com Archive | HELLAYELLAFELLAS Music & History":(current==="search"?"Search":current==="musicfiles"?"HYF DJ Mix Downloads":current==="downloads"?"HYF Music & Downloads":pages[current].title)+" | HYF.com Archive";
   const description=current==="search"?"Search the HELLAYELLAFELLAS archive for HYF.com history, DJ mixes and more.":pages[current].description;
