@@ -410,3 +410,13 @@ a.hyf-ext:not(.external)::after{content:" ↗";font-size:.85em}
 .hyf-updates-layout .update-log a{background:transparent!important;border:0!important;padding:0!important;color:#a61c22!important;font-weight:600}
 @media(max-width:970px){.hyf-reviewed-home .hero{grid-template-columns:1fr;gap:20px}.hyf-reviewed-home .hero figure{max-width:450px}.hyf-reviewed-home .current-grid{grid-template-columns:1fr}.hyf-reviewed-home .hero-secondary{margin-left:0;display:block;margin-top:12px}}
 @media(max-width:730px){.hyf-reviewed-home .hero{padding:22px}.hyf-reviewed-home .hero h1{font-size:39px}.hyf-reviewed-home .section{padding:26px 0}.hyf-reviewed-home .archive-grid,.hyf-reviewed-home .alumni-grid,.hyf-reviewed-home .era{grid-template-columns:1fr;gap:12px}.hyf-updates-layout .update-log li{grid-template-columns:1fr;gap:3px}.hyf-profile-layout .actions a,.hyf-alumni-layout .actions a{padding:7px 0!important}}
+
+/* Restore the approved dark hero against the older white hero rules. */
+#view .hyf-reviewed-home .hero{background:#171717;color:#fff;border:0;border-top:4px solid #b71d24;box-shadow:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr)}
+#view .hyf-reviewed-home .hero h1{color:#fff}
+#view .hyf-reviewed-home .hero h1 strong{color:#f0a0a4}
+#view .hyf-reviewed-home .hero p{color:#e1e1e1}
+#view .hyf-reviewed-home .hero .kicker{color:#ed8388}
+#view .hyf-reviewed-home .hero figcaption{color:#ccc}
+#view .hyf-reviewed-home .hero a.hero-secondary{color:#f0c5c7}
+@media(max-width:970px){#view .hyf-reviewed-home .hero{grid-template-columns:minmax(0,1fr)}}
