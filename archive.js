@@ -3101,6 +3101,19 @@ function hyfScrollFragment(fragment){
  return true;
 }
 
+
+// Compact encyclopedia-style music navigation, retaining one intentional primary playlist action.
+{
+const compactMusic=(markup)=>{
+ markup=markup.replace('331 videos · over 72 hours of listening</strong> as checked December 25, 2026','406 videos · about 80 hours of listening</strong> as checked December 30, 2026');
+ markup=markup.replace('<a class="button secondary" href="https://www.youtube.com/@yourmortgageinsider"','<a class="hyf-tertiary-link" href="https://www.youtube.com/@yourmortgageinsider"');
+ markup=markup.replace(/<div class="actions">(?=<a class="button" href="\/music\/list\/">List view — all music|<a class="button secondary" href="\/music\/">Card view)/g,'<div class="actions hyf-music-nav">');
+ markup=markup.replace(/<div class="actions hyf-music-nav">[\s\S]*?<\/div>/g,nav=>nav.replace(/<a class="button(?: secondary)?"/g,'<a class="hyf-tertiary-link"').replace(/<button class="button secondary music-mode-button"/g,'<button class="music-mode-button"'));
+ return "<style>\n#view #hyf-youtube-playlist{padding:1rem 1.1rem;}\n#view #hyf-youtube-playlist h2{font-size:clamp(1.35rem,2.3vw,1.65rem);line-height:1.24;margin:.4rem 0 .65rem}\n#view #hyf-youtube-playlist .actions,#view .hyf-music-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:.65rem 0}\n#view .hyf-music-nav{font-size:.875rem}\n#view .hyf-music-nav a{color:var(--red,#b91c1c);font-weight:600;text-decoration:none;line-height:1.4;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:5px 0}\n#view .hyf-music-nav a:hover{text-decoration:underline}\n#view .hyf-music-nav a[aria-current=\"page\"]{color:#333;text-decoration:underline}\n#view .hyf-music-nav button.music-mode-button{font:inherit;line-height:1.4;font-weight:600;max-width:100%;padding:6px 9px;background:#fff;border:1px solid #d2cdcd;border-radius:3px;color:#a71921;cursor:pointer;white-space:normal}\n#view .hyf-music-nav button.music-mode-button:hover,#view .hyf-music-nav button.music-mode-button[aria-pressed=\"true\"]{background:#f8eaea;border-color:#ba2428}\n#view .hyf-file-library{font-size:.875rem;line-height:1.4}\n#view .hyf-file-library .hyf-file-folder summary,#view .hyf-file-library .hyf-file-release summary{padding:.52rem .72rem;line-height:1.4;font-size:.875rem}\n#view .hyf-file-library .hyf-folder-count,#view .hyf-file-library .hyf-file-entry small{font-size:.76rem}\n#view .hyf-file-library .hyf-file-entry{padding:.45rem .5rem}\n#view .hyf-file-library .hyf-file-entry b{font-size:.84rem;line-height:1.3}\n#view .hyf-file-library .hyf-file-format{font-size:.73rem}\n@media(max-width:740px){#view #hyf-youtube-playlist .actions,#view .hyf-music-nav{gap:8px 12px}#view .hyf-file-library{font-size:.86rem}#view .hyf-file-library .hyf-file-folder summary,#view .hyf-file-library .hyf-file-release summary{padding:.58rem .65rem}}\n</style>"+markup;
+};
+for(const k of ["downloads","musicfiles","collaboratormusic","collaboratorfiles","musiclist"]){const old=pages[k].html;pages[k].html=function(){return compactMusic(old.call(this))}}
+}
+
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
