@@ -3169,6 +3169,17 @@ pages.hyfnow.html = () => {
  return page.slice(0,start)+sorted+page.slice(end);
  };
 }
+
+{
+ const priorNowSectionOrder=pages.hyfnow.html;
+ pages.hyfnow.html=()=>{
+ const page=priorNowSectionOrder(),start=page.indexOf('<section class="section" id="3gn-cloud">'),end=page.indexOf('</section>',start)+10;
+ if(start<0||end<start||!page.includes('BREAKSGIVING — Keeping Asian Breaks Alive'))throw Error("HYF Now sections not found");
+ const community=page.slice(start,end),rest=page.slice(0,start)+page.slice(end),last=rest.lastIndexOf('</div>');
+ if(last<0)throw Error("HYF Now article container not found");
+ return rest.slice(0,last)+community+rest.slice(last);
+ };
+}
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
