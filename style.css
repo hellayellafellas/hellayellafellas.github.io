@@ -466,3 +466,46 @@ a.hyf-ext:not(.external)::after{content:" ↗";font-size:.85em}
   #view .hyf-profile-layout .profile-links,#view .hyf-profile-layout .actions,#view .hyf-alumni-layout .actions{gap:10px 15px}
   #view a.hyf-tertiary-link,#view .hyf-profile-layout a.button,#view .directory-card a.button{padding:7px 0!important}
 }
+
+/* December 30 approved tertiary-link spacing. Explicit flex display is needed: older
+   alumni action rules supplied a gap without establishing a flex formatting context. */
+#view .alumni-feature .actions,
+#view .legacy-person .legacy-links,
+#view .hyf-profile-layout .actions,
+#view .hyf-profile-layout .profile-links,
+#view .hof-profile .profile-links,
+#view .hyf-active-layout #active-hyf .actions {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 18px;
+  min-width:0;
+}
+#view .alumni-feature .actions>a,
+#view .legacy-person .legacy-links>a,
+#view .hyf-profile-layout .actions>a,
+#view .hyf-profile-layout .profile-links>a,
+#view .hof-profile .profile-links>a,
+#view .hyf-active-layout #active-hyf .actions>a {
+  display:inline-block;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+@media(max-width:740px){
+  #view .alumni-feature .actions,
+  #view .legacy-person .legacy-links,
+  #view .hyf-profile-layout .actions,
+  #view .hyf-profile-layout .profile-links,
+  #view .hof-profile .profile-links,
+  #view .hyf-active-layout #active-hyf .actions {
+    gap:8px 14px;
+    align-items:flex-start;
+  }
+}
+
+/* Direct section links must clear the fixed navigation. */
+#view [id]{scroll-margin-top:calc(var(--head, 80px) + 18px)}
