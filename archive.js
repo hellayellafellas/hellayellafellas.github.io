@@ -3180,6 +3180,16 @@ pages.hyfnow.html = () => {
  return rest.slice(0,last)+community+rest.slice(last);
  };
 }
+
+{
+ const priorArtistActiveSummary=pages.artists.html;
+ pages.artists.html=()=>{
+ const page=priorArtistActiveSummary(),start=page.indexOf('<section class="section" id="active-artists">'),end=page.indexOf('</section>',start)+10;
+ if(start<0||end<start)throw Error("Active artists section not found");
+ const summary='<section class="section" id="active-artists"><h2>HYF artists today</h2><p>Still keeping the music alive: <a href="/djs/kidstylez/">DJ Kid Stylez</a> · <a href="/djs/taboo/">VJ Taboo</a> · <a href="/djs/supert/">DJ Super T</a> · <a href="/djs/nastynam/">DJ Nasty Nam</a>.</p><p><a href="/hyf-now/">Explore HYF Now / Active Members →</a> for their latest events, featured sets and current projects.</p></section>';
+ return page.slice(0,start)+summary+page.slice(end);
+ };
+}
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
