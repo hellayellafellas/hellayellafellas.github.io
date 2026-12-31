@@ -3156,6 +3156,19 @@ pages.hyfnow.html = () => {
  return page.replace(mark,card+mark);
  };
 }
+
+{
+ const priorRankedNow = pages.hyfnow.html;
+ pages.hyfnow.html=()=>{
+ const page=priorRankedNow(),start=page.indexOf('<section class="section" id="active-hyf">'),end=page.indexOf('<section class="section" id="3gn-cloud">',start);
+ if(start<0||end<0)throw Error("Active DJs section not found");
+ const segment=page.slice(start,end),matches=[...segment.matchAll(/<article class="alumni-feature">[\s\S]*?<\/article>/g)];
+ const ordered=["DJ Kid Stylez (Jeff Chen)","VJ Taboo (Omar Espinola)","DJ Super T (Dr. Toan Tran)","DJ Nasty Nam (Nam Hoang)"].map(name=>matches.find(x=>x[0].includes(name)));
+ if(matches.length!==4||ordered.some(x=>!x))throw Error("DJ card mismatch");
+ const sorted=segment.slice(0,matches[0].index)+ordered.map(x=>x[0]).join("")+segment.slice(matches[3].index+matches[3][0].length);
+ return page.slice(0,start)+sorted+page.slice(end);
+ };
+}
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
