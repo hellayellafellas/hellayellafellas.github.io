@@ -3359,7 +3359,7 @@ function hyfNitpickPhilosophy(h){
  const toan=cards.find(c=>c.includes("Dr. Toan Tran")),james=cards.find(c=>c.includes("James Wang"));
  if(!toan||!james)return full;
  const jonny='<article class="legacy-person"><h3>Jonny Ngo · Jonny Angel</h3><p>Photographer, illustrator, HYF designer and early internet artist whose creative work helped shape AZN Pride. <a class="cite" href="/#sources/s949" aria-label="See source 949">[949]</a><a class="cite" href="/#sources/s61" aria-label="See source 61">[61]</a></p><a href="/jonny-angel/">Read his story</a></article>';
- const larry='<article class="legacy-person"><h3>Larry Le · HYF Founder</h3><p>Entrepreneur, public speaker, business educator, digital marketing professional and artist. <a class="cite" href="/#sources/s931" aria-label="See source 931">[931]</a><a class="cite" href="/#sources/s351" aria-label="See source 351">[351]</a></p><a href="/alumni/larry-le/">Read his story</a></article>';
+ const larry='<article class="legacy-person"><h3>Larry Le · HYF Founder</h3><p>Public speaker, AI &amp; digital marketing subject matter expert, business educator and Director of Client Growth &amp; Adoption at Evocalize. <a class="cite" href="/#sources/s931" aria-label="See source 931">[931]</a><a class="cite" href="/#sources/s351" aria-label="See source 351">[351]</a></p><a href="/alumni/larry-le/">Read his story</a></article>';
  return head+toan+jonny+james+larry+end;
  });
 }
