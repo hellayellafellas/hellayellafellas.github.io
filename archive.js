@@ -3335,6 +3335,39 @@ for(const crew of [["Da BuddhaFoolz","Music collective","Houston event circuit",
 // Connect the historical 3GN community to its modern successor, with original forum evidence.
 {const row=crews54.find(x=>x[0]==="3GN Media");if(row){row[0]="3GN Media / 3GN Cloud";row[2]="Online community · original forums documented in 2005";row[3]="The original 3GN Media forums preserve an active community of Asian Breaks DJs and listeners, with DJ competitions, reviews and music discussion. By August 2005 the forum reported 3,674 members. Today, 3GN Cloud carries forward that history with an artist and release catalog. Fiona’s retrospective also recognizes 3GNMedia as a source for reconstructing Asian Breaks discographies.";row[4]=["s25",sceneOral54,"s952","s953"];}
 const previous=pages.sceneartists.html;pages.sceneartists.html=()=>previous().replace(/(<h3>3GN Media \/ 3GN Cloud<\/h3>[\s\S]*?<p class="profile-links">)/,(_,a)=>a+'<a href="https://www.3gncloud.com/" target="_blank" rel="noopener noreferrer">Visit 3GN Cloud ↗</a> · <a href="https://web.archive.org/web/20050304043024/http://www.3gnmedia.com:80/forums/" target="_blank" rel="noopener noreferrer">Original 3GN Media forums (March 2005) ↗</a> · <a href="https://web.archive.org/web/20050824203953/http://www.3gnmedia.com/" target="_blank" rel="noopener noreferrer">Archived community (August 2005) ↗</a> · ');}
+
+// Owner-approved January 1 homepage, philosophy and listener recollection refinements.
+function hyfNitpickVoices(h){
+ h=h.replace('<a href="/history/">Trace HYF’s early online listeners →</a>','<a href="http://www.ivibes.nu/board/viewtopic.php?p=2710#2710" target="_blank" rel="noopener noreferrer">Read the original 2001 i:Vibes post →</a>');
+ return h.replace(/(<section class="section" id="listener-voices">[\s\S]*?<h3>Most compelling listener stories<\/h3><div class="testimonial-grid">)([\s\S]*?)(<\/div><details[^>]*><summary><strong>Read 53 more listener memories<\/strong><\/summary><div class="testimonial-grid">)([\s\S]*?)(<\/div><\/details>)/,(full,head,first,middle,rest,end)=>{
+ const figures=[...(first+rest).matchAll(/<figure class="testimonial" id="([^"]+)">[\s\S]*?<\/figure>/g)].map(m=>({id:m[1],html:m[0]}));
+ if(figures.length!==65||new Set(figures.map(f=>f.id)).size!==65)return full;
+ const priority=["listener-voice-1011","listener-archived-0","listener-voice-1044","listener-archived-1","listener-voice-1032"];
+ const closing=["listener-archived-6","listener-archived-26"];
+ const get=id=>figures.find(f=>f.id===id);
+ if([...priority,...closing].some(id=>!get(id)))return full;
+ const ordered=[...priority.map(get),...figures.filter(f=>![...priority,...closing].includes(f.id)),...closing.map(get)];
+ const renumbered=ordered.map((f,n)=>f.html.replace(/Recollection \d+<\/p>/,`Recollection ${String(n+1).padStart(2,"0")}</p>`));
+ const pair='<div id="hyf-comeback-story" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem"><p class="kicker" style="margin:1rem 0 0">From then to now</p>'+renumbered.slice(-2).join("")+'<p style="margin:.1rem 0 .5rem"><strong>And now? We’re back.</strong> <a href="/classic/">Step into HYF.com Classic Mode →</a></p></div>';
+ return head+renumbered.slice(0,12).join("")+middle+renumbered.slice(12,-2).join("")+pair+end;
+ });
+}
+function hyfNitpickPhilosophy(h){
+ h=h.replace('<h3>You don’t have to be a natural networker</h3>','<h3 style="margin-top:1.6rem;margin-bottom:.6rem">You don’t have to be a natural networker</h3>').replace('<h3>Family legacy in action: HYF Houston</h3>','<h3 style="margin-top:1.6rem;margin-bottom:.6rem">Family legacy in action: HYF Houston</h3>');
+ return h.replace(/(<h3>Look at the lives, not just the job titles<\/h3><div class="legacy-grid">)([\s\S]*?)(<\/div><p><strong>Make a living, and still live your life\.<\/strong>)/,(full,head,body,end)=>{
+ const cards=[...body.matchAll(/<article class="legacy-person">[\s\S]*?<\/article>/g)].map(m=>m[0]);
+ const toan=cards.find(c=>c.includes("Dr. Toan Tran")),james=cards.find(c=>c.includes("James Wang"));
+ if(!toan||!james)return full;
+ const jonny='<article class="legacy-person"><h3>Jonny Ngo · Jonny Angel</h3><p>Photographer, illustrator, HYF designer and early internet artist whose creative work helped shape AZN Pride. <a class="cite" href="/#sources/s949" aria-label="See source 949">[949]</a><a class="cite" href="/#sources/s61" aria-label="See source 61">[61]</a></p><a href="/jonny-angel/">Read his story</a></article>';
+ const larry='<article class="legacy-person"><h3>Larry Le · HYF Founder</h3><p>Entrepreneur, public speaker, business educator, digital marketing professional and artist. <a class="cite" href="/#sources/s931" aria-label="See source 931">[931]</a><a class="cite" href="/#sources/s351" aria-label="See source 351">[351]</a></p><a href="/alumni/larry-le/">Read his story</a></article>';
+ return head+toan+jonny+james+larry+end;
+ });
+}
+function hyfNitpickHome(h){
+ const section='<section class="section" id="home-voices"><p class="kicker">Voices of HYF</p><h2>For everyone who missed us.</h2><figure style="margin:1.1rem 0;padding:1.25rem 1.4rem;background:#f7f5f5;border-left:4px solid #b91c1c"><blockquote style="margin:0 0 .8rem;font-family:Georgia,serif;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.35;color:#171717">“I LOST MY HYF LIBRARY SOMBOODY PLEASE HALP!!! I MISS YOU GUYS TO DEATH!!!”</blockquote><figcaption style="font-size:.9rem;color:#444"><strong>@8bitOG</strong> · YouTube listener, on DJ Slim Tim’s remix of Shine · <a href="/#sources/s1044">Source [1044]</a></figcaption></figure><p>Years after the original site went offline, one listener was still looking for the music. We’re bringing the history back for people like them.</p><div class="text-links"><a href="/voices/#listener-voices">Read more Voices of HYF →</a></div></section>';
+ return h.replace('<section class="section" id="home-alumni">',section+'<section class="section" id="home-alumni">');
+}
+{const oldVoices=pages.testimonials.html,oldHome=pages.home.html,oldPhilosophy=pages.philosophy.html;pages.testimonials.html=function(){return hyfNitpickVoices(oldVoices.call(this));};pages.home.html=function(){return hyfNitpickHome(oldHome.call(this));};pages.philosophy.html=function(){return hyfNitpickPhilosophy(oldPhilosophy.call(this));};}
 const view=document.getElementById("view");
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-jump-guestbook],a[href='#hyf-guestbook']");if(!a)return;const panel=document.getElementById("hyf-guestbook");if(panel){e.preventDefault();closeMenu();panel.scrollIntoView({block:"start",behavior:"smooth"});panel.querySelector("h2")?.focus?.({preventScroll:true});}});
 
